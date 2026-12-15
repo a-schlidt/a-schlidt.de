@@ -233,14 +233,14 @@ export const PDF_FILENAME = 'Lebenslauf_Andreas_Schlidt.pdf';
 export function renderPdf(resume, built, photoDataUri = '') {
   const { basics, work = [], education = [], volunteer = [], skills = [], languages = [], certificates = [] } = resume;
 
+  // Kontakt in zwei Zeilen: Ort und E-Mail, darunter die Profile
+  const joinLine = (items) => items.filter(Boolean).map(esc).join(' &nbsp;|&nbsp; ');
   const contact = [
-    basics.location?.city,
-    basics.email,
-    ...(basics.profiles || []).map((p) => p.url.replace(/^https?:\/\/(www\.)?/, '')),
+    joinLine([basics.location?.city, basics.email]),
+    joinLine((basics.profiles || []).map((p) => p.url.replace(/^https?:\/\/(www\.)?/, ''))),
   ]
     .filter(Boolean)
-    .map(esc)
-    .join(' &nbsp;|&nbsp; ');
+    .join('<br>');
 
   const entry = (title, dates, org, summary, items) => `
     <div class="entry">
