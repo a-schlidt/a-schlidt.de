@@ -224,6 +224,97 @@ ul.plain li + li { margin-top: 0.35rem; }
   .more.mobile-only summary { display: none; }
 }
 
+/* ---------- Umschalter Bereiche / Zeitleiste ---------- */
+
+.view-switch {
+  display: inline-flex;
+  margin: 2.25rem 0 0;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.view-switch[hidden] { display: none; }
+
+.view-switch button {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.view-switch button + button { border-left: 1px solid var(--accent); }
+.view-switch button[aria-pressed="true"] { background: var(--accent); color: #ffffff; }
+.view-switch button:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: -3px; }
+
+#view-areas > section,
+#view-timeline { margin-top: 1.5rem; }
+#view-areas > section + section { margin-top: 2.25rem; }
+#view-areas[hidden], #view-timeline[hidden] { display: none; }
+
+/* ---------- Zeitleiste ---------- */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 2px solid var(--line);
+}
+
+.tl-item {
+  position: relative;
+  padding: 0 0 1.25rem 0.75rem;
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.25rem - 7px);
+  top: 0.4rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--accent);
+}
+
+.tl-work::before { background: var(--accent); }
+.tl-break::before { border-color: var(--muted); border-style: dashed; }
+
+/* Parallele Spur: eingerückt und gestrichelt */
+.tl-parallel {
+  margin-left: 1.5rem;
+  padding-left: 0.9rem;
+  border-left: 2px dashed var(--line);
+}
+
+.tl-parallel::before {
+  left: calc(-2.75rem - 9px);
+  border-color: var(--muted);
+}
+
+.tl-item h3 { margin: 0; font-size: 1rem; }
+.tl-meta { margin: 0.15rem 0 0; }
+
+.tl-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.05rem 0.45rem;
+  border-radius: 3px;
+  background: #e7edf7;
+  color: var(--accent-dark);
+}
+
+.tl-break .tl-badge,
+.tl-vol .tl-badge { background: #eef0f3; color: var(--muted); }
+.tl-org { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.92rem; }
+
 /* ---------- Textseiten ---------- */
 
 .text-page {
@@ -277,16 +368,8 @@ ul.plain li + li { margin-top: 0.35rem; }
 
 @media print {
   body { background: #fff; font-size: 11pt; }
-  .notice, .site-footer, .photo {
-  flex: none;
-  width: 152px;
-  height: auto;
-  border-radius: 4px;
-  border: 1px solid var(--line);
-  object-fit: cover;
-}
-
-.pdf-link { display: none; }
+  .notice, .site-footer, .pdf-link, .view-switch, #view-timeline { display: none !important; }
+  #view-areas { display: block !important; }
   .layout { margin: 0; box-shadow: none; max-width: none; }
   .sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .entry { break-inside: avoid; }

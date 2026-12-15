@@ -57,6 +57,19 @@ const page = ({ title, description, body, basics, built }) => `<!doctype html>
     if (matchMedia('(max-width: 760px)').matches) {
       document.querySelectorAll('details.mobile-only').forEach((d) => (d.open = false));
     }
+    // Umschalter zwischen Bereichen und Zeitleiste (ohne JavaScript bleibt die Bereichsansicht)
+    const sw = document.querySelector('.view-switch');
+    if (sw) {
+      sw.hidden = false;
+      sw.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('button[data-view]');
+        if (!btn) return;
+        const timeline = btn.dataset.view === 'timeline';
+        document.getElementById('view-areas').hidden = timeline;
+        document.getElementById('view-timeline').hidden = !timeline;
+        sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    }
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
     addEventListener('beforeprint', () => {
       document.querySelectorAll('details.more').forEach((d) => (d.open = true));
@@ -67,7 +80,7 @@ const page = ({ title, description, body, basics, built }) => `<!doctype html>
 `;
 
 export function renderResume(resume, built) {
-  const { basics, work = [], education = [], volunteer = [], skills = [], languages = [], certificates = [] } = resume;
+  const { basics, work = [], education = [], volunteer = [], skills = [], languages = [], certificates = [], _additional: additional = [] } = resume;
   const location = [basics.location?.city, basics.location?.region].filter(Boolean).join(', ');
 
   const profiles = (basics.profiles || [])
@@ -105,6 +118,12 @@ export function renderResume(resume, built) {
         <h2>Zertifikate</h2>
         <ul class="plain">
           ${certificates.map((c) => `<li>${esc(c.name)}${c.issuer ? ` <span class="muted">(${esc(c.issuer)})</span>` : ''}</li>`).join('')}
+        </ul>
+      </section>` : ''}
+      ${additional.length ? `<section>
+        <h2>Weitere Angaben</h2>
+        <ul class="plain">
+          ${additional.map((a) => `<li><strong>${esc(a.label)}:</strong> ${esc(a.value)}</li>`).join('')}
         </ul>
       </section>` : ''}
     </aside>`;
@@ -151,6 +170,30 @@ export function renderResume(resume, built) {
     )
     .join('');
 
+  // Zeitleiste: alle Stationen chronologisch (neueste zuerst), Ehrenamt als parallele Spur
+  const breaks = resume._careerBreaks || [];
+  const timelineItems = [
+    ...work.map((w) => ({ type: 'Beruf', key: 'work', title: w.position, org: [w.name, w.location].filter(Boolean).join(', '), start: w.startDate, end: w.endDate })),
+    ...education.map((e) => ({ type: 'Ausbildung', key: 'edu', title: e.studyType, org: [e.area, e.institution].filter(Boolean).join(' · '), start: e.startDate, end: e.endDate })),
+    ...breaks.map((b) => ({ type: 'Auszeit', key: 'break', title: b.title, org: b.summary, start: b.startDate, end: b.endDate })),
+    ...volunteer.map((v) => ({ type: 'Ehrenamt', key: 'vol', title: v.position, org: v.organization, start: v.startDate, end: v.endDate, parallel: true })),
+  ].sort((a, b) => b.start.localeCompare(a.start));
+
+  const timelineHtml = `<ol class="timeline">
+    ${timelineItems
+      .map(
+        (i) => `<li class="tl-item tl-${i.key}${i.parallel ? ' tl-parallel' : ''}">
+          <div class="entry-head">
+            <h3>${esc(i.title)}</h3>
+            <span class="period">${period(i.start, i.end)}</span>
+          </div>
+          <p class="tl-meta"><span class="tl-badge">${esc(i.type)}${i.parallel ? ' · parallel' : ''}</span></p>
+          ${i.org ? `<p class="tl-org">${esc(i.org)}</p>` : ''}
+        </li>`
+      )
+      .join('')}
+  </ol>`;
+
   const body = `
   <div class="layout">
     <header class="masthead">
@@ -167,18 +210,28 @@ export function renderResume(resume, built) {
         <h2>Profil</h2>
         <p>${esc(basics.summary)}</p>
       </section>
-      <section>
-        <h2>Berufserfahrung</h2>
-        ${workHtml}
+      <div class="view-switch" role="group" aria-label="Darstellung des Werdegangs" hidden>
+        <button type="button" data-view="areas" aria-pressed="true">Bereiche</button>
+        <button type="button" data-view="timeline" aria-pressed="false">Zeitleiste</button>
+      </div>
+      <div id="view-areas">
+        <section>
+          <h2>Berufserfahrung</h2>
+          ${workHtml}
+        </section>
+        <section>
+          <h2>Aus- und Weiterbildung</h2>
+          ${educationHtml}
+        </section>
+        ${volunteer.length ? `<section>
+          <h2>Ehrenamt</h2>
+          ${volunteerHtml}
+        </section>` : ''}
+      </div>
+      <section id="view-timeline" hidden>
+        <h2>Werdegang</h2>
+        ${timelineHtml}
       </section>
-      <section>
-        <h2>Aus- und Weiterbildung</h2>
-        ${educationHtml}
-      </section>
-      ${volunteer.length ? `<section>
-        <h2>Ehrenamt</h2>
-        ${volunteerHtml}
-      </section>` : ''}
     </main>
   </div>`;
 
@@ -236,7 +289,7 @@ export function renderPrivacy(resume, built) {
 export const PDF_FILENAME = 'Lebenslauf_Andreas_Schlidt.pdf';
 
 export function renderPdf(resume, built, photoDataUri = '') {
-  const { basics, work = [], education = [], volunteer = [], skills = [], languages = [], certificates = [] } = resume;
+  const { basics, work = [], education = [], volunteer = [], skills = [], languages = [], certificates = [], _additional: additional = [] } = resume;
 
   // Kontakt in zwei Zeilen: Ort und E-Mail, darunter die Profile
   const joinLine = (items) => items.filter(Boolean).map(esc).join(' &nbsp;|&nbsp; ');
@@ -320,6 +373,9 @@ export function renderPdf(resume, built, photoDataUri = '') {
 
   ${certificates.length ? `<div class="block"><h2>Zertifikate</h2>
   <ul>${certificates.map((c) => `<li>${esc(c.name)}${c.issuer ? `, ${esc(c.issuer)}` : ''}</li>`).join('')}</ul></div>` : ''}
+
+  ${additional.length ? `<div class="block"><h2>Weitere Angaben</h2>
+  <p>${additional.map((a) => `${esc(a.label)}: ${esc(a.value)}`).join(' &nbsp;|&nbsp; ')}</p></div>` : ''}
 
   ${volunteer.length ? `<div class="block"><h2>Ehrenamt</h2>
   ${volunteer.map((v) => entry(v.position, period(v.startDate, v.endDate), esc(v.organization), v.summary, v.highlights)).join('')}</div>` : ''}

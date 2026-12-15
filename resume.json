@@ -325,6 +325,12 @@
       "fluency": "Grundkenntnisse"
     }
   ],
+  "_additional": [
+    {
+      "label": "Führerschein",
+      "value": "Klasse B, M, L"
+    }
+  ],
   "meta": {
     "lastModified": "2026-12-15",
     "version": "0.1.0",
