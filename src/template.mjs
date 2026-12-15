@@ -22,6 +22,16 @@ const period = (start, end) =>
 const list = (items = []) =>
   items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
 
+// Aufklappbare Liste mit nativem <details>: funktioniert ohne JavaScript
+// und bleibt für Screenreader und Suchmaschinen vollständig lesbar.
+const collapsible = (items = [], label = 'Tätigkeiten') =>
+  items.length
+    ? `<details class="more">
+        <summary>${esc(label)} <span class="count">(${items.length})</span></summary>
+        ${list(items)}
+      </details>`
+    : '';
+
 const page = ({ title, description, body, basics, built }) => `<!doctype html>
 <html lang="de">
 <head>
@@ -41,6 +51,12 @@ const page = ({ title, description, body, basics, built }) => `<!doctype html>
     <a href="index.html">Lebenslauf</a>
     <a href="datenschutz.html">Datenschutz</a>
   </footer>
+  <script>
+    // Beim Drucken alle eingeklappten Tätigkeiten aufklappen
+    addEventListener('beforeprint', () => {
+      document.querySelectorAll('details.more').forEach((d) => (d.open = true));
+    });
+  </script>
 </body>
 </html>
 `;
@@ -97,7 +113,7 @@ export function renderResume(resume, built) {
         </div>
         <p class="org">${esc(w.name)}${w.location ? `, ${esc(w.location)}` : ''}</p>
         ${w.summary ? `<p>${esc(w.summary)}</p>` : ''}
-        ${list(w.highlights)}
+        ${collapsible(w.highlights)}
       </article>`
     )
     .join('');
@@ -125,7 +141,7 @@ export function renderResume(resume, built) {
         </div>
         <p class="org">${esc(v.organization)}</p>
         ${v.summary ? `<p>${esc(v.summary)}</p>` : ''}
-        ${list(v.highlights)}
+        ${collapsible(v.highlights)}
       </article>`
     )
     .join('');
