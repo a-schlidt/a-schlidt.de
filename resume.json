@@ -1,0 +1,305 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Andreas Schlidt",
+    "label": "Softwareentwickler / Java Developer",
+    "email": "kontakt@a-schlidt.de",
+    "url": "https://a-schlidt.de",
+    "summary": "Softwareentwickler mit mehr als 11 Jahren Berufserfahrung in der Java-Entwicklung. Erfahrung in der Entwicklung und Weiterentwicklung von Geschäftsanwendungen, insbesondere in den Bereichen Intralogistik, Workflow- und Dokumentenmanagement sowie Buchhaltung. Schwerpunkte liegen in der Java-Entwicklung, Datenbankanbindung, Schnittstellen, Reporting, Testing, Deployment und der Betreuung produktiver Anwendungen. Aktuell Weiterbildung in KI-gestützter Softwareentwicklung, Cloud-Technologien und Context Engineering.",
+    "location": {
+      "city": "Blomberg",
+      "region": "Nordrhein-Westfalen",
+      "countryCode": "DE"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "andreas-schlidt",
+        "url": "https://www.linkedin.com/in/andreas-schlidt"
+      },
+      {
+        "network": "GitHub",
+        "username": "a-schlidt",
+        "url": "https://github.com/a-schlidt"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "proLogistik GmbH",
+      "location": "Dortmund",
+      "position": "Software Engineer",
+      "startDate": "2022-01",
+      "endDate": "2025-12",
+      "summary": "Entwicklung und Weiterentwicklung von Java-Anwendungen für die Intralogistik.",
+      "highlights": [
+        "Entwicklung von Funktionen für Bestandsverwaltung, Wareneingang und Warenausgang",
+        "Entwicklung und Betreuung von Schnittstellen",
+        "Entwicklung mobiler und stationärer Masken",
+        "Prüfung, Analyse und Erweiterung bestehender JavaScript-Logiken",
+        "Integration und Anpassung neuer Scripts auf Basis vorhandener Beispiele und bestehender Anwendungsmuster",
+        "Erstellung und Erweiterung von Reports und Etiketten",
+        "Testing, Fehleranalyse und Bugtracking",
+        "Deployment sowie Vorbereitung, Durchführung und Betreuung von Go-Lives",
+        "Anwender- und Entwicklersupport",
+        "Upgrade von Java- und Framework-Versionen"
+      ]
+    },
+    {
+      "name": "LIRA service GmbH",
+      "location": "Paderborn",
+      "position": "Softwareentwickler",
+      "startDate": "2014-08",
+      "endDate": "2021-12",
+      "summary": "Entwicklung und Weiterentwicklung von Java-Anwendungen mit Schwerpunkt Workflow Management und Buchhaltung.",
+      "highlights": [
+        "Entwicklung einer Lösung zur Eingangsrechnungsprüfung im Bereich Workflow Management",
+        "Kommunikation mit dem Einkaufsmodul sowie Verarbeitung von Kunden-, Lieferanten- und Bestelldaten",
+        "Anbindung und Nutzung eines Dokumentenmanagementsystems zur Ablage und zum Abruf von Rechnungen und Anhängen",
+        "Kommunikation mit Buchhaltungssoftware",
+        "Erstellung von Reports in verschiedenen Modulen",
+        "Bearbeitung weiterer Themen im Bereich Buchhaltung",
+        "Mitwirkung an der Softwarearchitektur",
+        "Testing und Bugtracking",
+        "Vorbereitung und Abstimmung von Deployments",
+        "Anwender- und Entwicklersupport",
+        "Vorbereitung und Betreuung von Go-Lives"
+      ]
+    },
+    {
+      "name": "Agentur CMS Merkens",
+      "position": "Praxisphase im Studium",
+      "startDate": "2012-05",
+      "endDate": "2012-08",
+      "highlights": [
+        "Umsetzung von Websitelayouts nach Vorlage",
+        "Grafikbearbeitung und Fehlerbehebung",
+        "Aufbau und Installation eines Servers"
+      ]
+    }
+  ],
+  "_careerBreaks": [
+    {
+      "title": "Berufliche Auszeit",
+      "startDate": "2026-01",
+      "endDate": "2026-08",
+      "summary": "Bewusste berufliche Auszeit zur Neuausrichtung: Zeit für Familie und Reflexion sowie Abschluss privater Projekte. Im Anschluss gezielte Weiterbildung in KI-gestützter Softwareentwicklung."
+    },
+    {
+      "title": "Berufliche Neuorientierung",
+      "startDate": "2013-03",
+      "endDate": "2014-01",
+      "summary": "Orientierungsphase nach dem Studium. Dabei Unterstützung von Freunden und Bekannten bei IT-Themen: Administration und Pflege von Rechnern, Hardware sowie Konfiguration von Smartphones."
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "Gemeinde Immanuel",
+      "position": "Medientechnik im Gottesdienst (Beamerdienst)",
+      "startDate": "2016-09",
+      "summary": "Ehrenamtliche Begleitung des Gottesdienstes mit Medien in Detmold.",
+      "highlights": [
+        "Vorbereitung von Medien und Abstimmung der Abläufe",
+        "Abstimmung von Prozessen und Erarbeitung von Lösungen",
+        "Einarbeitung neuer Mitarbeitender"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "App Akademie GmbH",
+      "area": "Moderne Anwendungsentwicklung – KI-gestützte Softwareentwicklung",
+      "studyType": "Weiterbildung (voraussichtlicher Abschluss 01/2027)",
+      "startDate": "2026-09",
+      "courses": [
+        "AI-First Development, KI-gestützte Softwareentwicklung und Agent Coding",
+        "Cloud-Datenbanken und moderne Cloud-Technologien",
+        "Human-AI-Interaction und KI-gestützte Entwicklungsprozesse",
+        "Context Engineering (RAG, MCP)",
+        "Professionelle Anwendungspraxis: Entwicklung moderner Software mit KI und Aufbau eines GitHub-Projektportfolios"
+      ]
+    },
+    {
+      "institution": "Mettenmeier GmbH / FGE Trainingscenter, Paderborn",
+      "area": "Kompetenztraining für Fachkräfte und Akademiker",
+      "studyType": "Weiterbildung",
+      "startDate": "2014-02",
+      "endDate": "2014-07",
+      "courses": [
+        "Projektmanagement, Kommunikation, Qualitätsmanagement",
+        "Praktikum bei Lifestyle GmbH: Customizing des Cloud-ERP-Systems Firmao"
+      ]
+    },
+    {
+      "institution": "Hochschule Ostwestfalen-Lippe, Standort Höxter",
+      "area": "Angewandte Informatik – Fachrichtung Betriebliche IT-Systeme",
+      "studyType": "Bachelor of Science",
+      "startDate": "2009-09",
+      "endDate": "2013-03",
+      "courses": [
+        "Bachelorarbeit: Lösungen für ein elektronisches Shopsystem in Kleinunternehmen",
+        "Grundlagen in AutoCAD: 2D-Gebäudezeichnungen mit Bemaßung und Layerverwaltung"
+      ]
+    },
+    {
+      "institution": "Dietrich-Bonhoeffer-Berufskolleg, Detmold",
+      "area": "Kaufmann für Bürokommunikation",
+      "studyType": "Berufsausbildung",
+      "startDate": "2006-08",
+      "endDate": "2008-07"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "CCNA Exploration – Network Fundamentals",
+      "issuer": "Cisco Networking Academy"
+    },
+    {
+      "name": "CCNA Exploration – Routing Protocols and Concepts",
+      "issuer": "Cisco Networking Academy"
+    },
+    {
+      "name": "TOEIC Bridge",
+      "issuer": "ETS"
+    }
+  ],
+  "_certificatesInProgress": [
+    {
+      "name": "GitHub Copilot",
+      "issuer": "GitHub"
+    },
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Programmiersprachen & Entwicklung",
+      "keywords": [
+        "Java",
+        "J2EE",
+        "XML",
+        "JSP",
+        "HTML",
+        "CSS",
+        "PHP",
+        "JavaScript"
+      ]
+    },
+    {
+      "name": "Frameworks",
+      "keywords": [
+        "Spring",
+        "Hibernate",
+        "JPA",
+        "ZUGFeRD",
+        "SWT",
+        "CaptainCasa"
+      ]
+    },
+    {
+      "name": "Build, Deployment & Automatisierung",
+      "keywords": [
+        "Maven",
+        "Gradle",
+        "Ant",
+        "Jenkins",
+        "Ansible"
+      ]
+    },
+    {
+      "name": "Datenbanken",
+      "keywords": [
+        "Oracle",
+        "MS SQL Server",
+        "MySQL",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "Schnittstellen",
+      "keywords": [
+        "REST",
+        "SOAP",
+        "XML"
+      ]
+    },
+    {
+      "name": "Testing",
+      "keywords": [
+        "JUnit",
+        "Mockito"
+      ]
+    },
+    {
+      "name": "Versionsverwaltung",
+      "keywords": [
+        "Git",
+        "SVN",
+        "CVS"
+      ]
+    },
+    {
+      "name": "Reporting & Dokumente",
+      "keywords": [
+        "Jaspersoft",
+        "Jaspersoft Studio",
+        "iReport",
+        "iText",
+        "Excel",
+        "PDF",
+        "XML"
+      ]
+    },
+    {
+      "name": "Entwicklungsumgebungen",
+      "keywords": [
+        "Eclipse",
+        "IntelliJ IDEA",
+        "Visual Studio Code"
+      ]
+    },
+    {
+      "name": "KI & Cloud",
+      "keywords": [
+        "GitHub Copilot",
+        "Agent Coding",
+        "RAG",
+        "MCP",
+        "AWS"
+      ]
+    },
+    {
+      "name": "Weitere Systeme & Anwendungen",
+      "keywords": [
+        "DocuWare",
+        "KSoft",
+        "Sage KHK Classic Line",
+        "Varial World Edition",
+        "OneC",
+        "MS Office",
+        "AutoCAD"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Deutsch",
+      "fluency": "Muttersprache"
+    },
+    {
+      "language": "Englisch",
+      "fluency": "Gut in Wort und Schrift (B2)"
+    },
+    {
+      "language": "Russisch",
+      "fluency": "Grundkenntnisse"
+    }
+  ],
+  "meta": {
+    "lastModified": "2026-12-15",
+    "version": "0.1.0",
+    "language": "de"
+  }
+}

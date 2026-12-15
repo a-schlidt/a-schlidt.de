@@ -1,0 +1,19 @@
+# Abhängigkeiten und Build-Ergebnisse
+node_modules/
+dist/
+
+# Zugangsdaten und Server-Konfiguration der Testphase
+.htpasswd
+/.htaccess
+.env
+*.pem
+id_*
+
+# Private Dateien (z. B. vollständiger Lebenslauf mit Telefonnummer)
+private/
+
+# System- und Editor-Dateien
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
