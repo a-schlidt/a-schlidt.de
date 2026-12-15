@@ -82,6 +82,25 @@
         "Grafikbearbeitung und Fehlerbehebung",
         "Aufbau und Installation eines Servers"
       ]
+    },
+    {
+      "name": "Netzwerk Lippe gGmbH",
+      "location": "Blomberg",
+      "position": "Maschinenbediener (Ferienjob)",
+      "startDate": "2011-07",
+      "endDate": "2011-08",
+      "summary": "Einsatz bei Phoenix Contact GmbH & Co. KG, Blomberg."
+    },
+    {
+      "name": "Stiftung Eben-Ezer, Werkstatt für behinderte Menschen",
+      "location": "Lemgo",
+      "position": "Zivildienst als Betreuer",
+      "startDate": "2008-09",
+      "endDate": "2009-05",
+      "highlights": [
+        "Betreuung und Pflege",
+        "Sprecher der Zivildienstleistenden"
+      ]
     }
   ],
   "_careerBreaks": [
