@@ -75,6 +75,21 @@ a:hover { color: var(--accent-dark); }
   font-weight: 600;
 }
 
+.pdf-link {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 4px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pdf-link:hover { background: var(--accent-dark); color: #ffffff; }
+.pdf-link:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+
 .sidebar {
   grid-area: sidebar;
   background: var(--sidebar-bg);
@@ -239,7 +254,7 @@ ul.plain li + li { margin-top: 0.35rem; }
 
 @media print {
   body { background: #fff; font-size: 11pt; }
-  .notice, .site-footer { display: none; }
+  .notice, .site-footer, .pdf-link { display: none; }
   .layout { margin: 0; box-shadow: none; max-width: none; }
   .sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .entry { break-inside: avoid; }

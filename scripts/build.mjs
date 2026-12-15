@@ -1,8 +1,9 @@
-// Erzeugt die statische Website in dist/ aus resume.json.
+// Erzeugt die statische Website und das PDF in dist/ aus resume.json.
 import { readFile, writeFile, rm, mkdir, cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { renderResume, renderPrivacy } from '../src/template.mjs';
+import puppeteer from 'puppeteer';
+import { renderResume, renderPrivacy, renderPdf, PDF_FILENAME } from '../src/template.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -20,6 +21,7 @@ const built = new Date().toLocaleDateString('de-DE', {
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 
+// Website
 await writeFile(join(dist, 'index.html'), renderResume(resume, built));
 await writeFile(join(dist, 'datenschutz.html'), renderPrivacy(resume, built));
 await cp(join(root, 'src', 'style.css'), join(dist, 'style.css'));
@@ -28,4 +30,21 @@ await cp(join(root, 'static'), dist, {
   filter: (src) => !src.endsWith('.gitkeep'),
 });
 
-console.log(`Build fertig: dist/ (Stand ${built})`);
+// PDF über Headless-Chrome. PUPPETEER_EXECUTABLE_PATH erlaubt ein vorhandenes Chrome.
+const browser = await puppeteer.launch({
+  args: process.env.CI ? ['--no-sandbox'] : [],
+});
+try {
+  const page = await browser.newPage();
+  await page.setContent(renderPdf(resume, built), { waitUntil: 'load' });
+  await page.pdf({
+    path: join(dist, PDF_FILENAME),
+    format: 'A4',
+    printBackground: true,
+    preferCSSPageSize: true,
+  });
+} finally {
+  await browser.close();
+}
+
+console.log(`Build fertig: dist/ mit ${PDF_FILENAME} (Stand ${built})`);

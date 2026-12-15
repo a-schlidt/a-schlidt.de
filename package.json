@@ -9,6 +9,7 @@
     "build": "npm run validate && node scripts/build.mjs"
   },
   "devDependencies": {
+    "puppeteer": "^24.43.1",
     "resumed": "^6.1.0"
   },
   "engines": {

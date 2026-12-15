@@ -151,6 +151,7 @@ export function renderResume(resume, built) {
     <header class="masthead">
       <h1>${esc(basics.name)}</h1>
       <p class="label">${esc(basics.label)}</p>
+      <a class="pdf-link" href="${PDF_FILENAME}" download>Lebenslauf als PDF</a>
     </header>
     ${sidebar}
     <main class="content">
@@ -217,4 +218,98 @@ export function renderPrivacy(resume, built) {
     basics,
     built,
   });
+}
+
+// ---------------------------------------------------------------------------
+// PDF-Vorlage: einspaltig, Standardüberschriften, reiner Text ohne Icons,
+// keine Inhalte in Kopf- oder Fußzeilen. So lesen ATS-Systeme sie zuverlässig.
+// ---------------------------------------------------------------------------
+
+export const PDF_FILENAME = 'Lebenslauf_Andreas_Schlidt.pdf';
+
+export function renderPdf(resume, built) {
+  const { basics, work = [], education = [], volunteer = [], skills = [], languages = [], certificates = [] } = resume;
+
+  const contact = [
+    basics.location?.city,
+    basics.email,
+    ...(basics.profiles || []).map((p) => p.url.replace(/^https?:\/\/(www\.)?/, '')),
+  ]
+    .filter(Boolean)
+    .map(esc)
+    .join(' &nbsp;|&nbsp; ');
+
+  const entry = (title, dates, org, summary, items) => `
+    <div class="entry">
+      <div class="head"><strong>${esc(title)}</strong><span>${dates}</span></div>
+      ${org ? `<div class="org">${org}</div>` : ''}
+      ${summary ? `<p>${esc(summary)}</p>` : ''}
+      ${list(items)}
+    </div>`;
+
+  return `<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lebenslauf ${esc(basics.name)}</title>
+<style>
+  @page { size: A4; margin: 15mm 17mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #1d2430; }
+  h1 { font-size: 22pt; margin: 0; color: #1f3a68; }
+  .label { font-size: 12pt; margin: 2pt 0 6pt; color: #2f5597; font-weight: bold; }
+  .contact { font-size: 9.5pt; padding-bottom: 8pt; border-bottom: 2pt solid #2f5597; }
+  h2 { font-size: 11.5pt; text-transform: uppercase; letter-spacing: 0.5pt; color: #2f5597; margin: 11pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #c9d3e3; }
+  p { margin: 2pt 0; }
+  .entry { margin-bottom: 6pt; break-inside: avoid; }
+  .head { display: flex; justify-content: space-between; gap: 12pt; }
+  .head span { white-space: nowrap; color: #5b6575; }
+  .org { color: #1f3a68; }
+  ul { margin: 3pt 0 0; padding-left: 14pt; }
+  li { margin: 1pt 0; }
+  .skills p { margin: 2pt 0; }
+  h2 { break-after: avoid; }
+  .block { break-inside: avoid; }
+  .stand { margin-top: 10pt; font-size: 8.5pt; color: #5b6575; }
+</style>
+</head>
+<body>
+  <h1>${esc(basics.name)}</h1>
+  <div class="label">${esc(basics.label)}</div>
+  <div class="contact">${contact}</div>
+
+  <h2>Profil</h2>
+  <p>${esc(basics.summary)}</p>
+
+  <h2>Berufserfahrung</h2>
+  ${work
+    .map((w) =>
+      entry(w.position, period(w.startDate, w.endDate), `${esc(w.name)}${w.location ? `, ${esc(w.location)}` : ''}`, w.summary, w.highlights)
+    )
+    .join('')}
+
+  <h2>Ausbildung und Weiterbildung</h2>
+  ${education
+    .map((e) =>
+      entry(e.studyType, period(e.startDate, e.endDate), `${esc(e.area)}<br>${esc(e.institution)}`, null, e.courses)
+    )
+    .join('')}
+
+  <h2>Kenntnisse</h2>
+  <div class="skills">
+    ${skills.map((s) => `<p><strong>${esc(s.name)}:</strong> ${(s.keywords || []).map(esc).join(', ')}</p>`).join('')}
+  </div>
+
+  ${languages.length ? `<div class="block"><h2>Sprachen</h2>
+  <p>${languages.map((l) => `${esc(l.language)}: ${esc(l.fluency)}`).join(' &nbsp;|&nbsp; ')}</p></div>` : ''}
+
+  ${certificates.length ? `<div class="block"><h2>Zertifikate</h2>
+  <ul>${certificates.map((c) => `<li>${esc(c.name)}${c.issuer ? `, ${esc(c.issuer)}` : ''}</li>`).join('')}</ul></div>` : ''}
+
+  ${volunteer.length ? `<div class="block"><h2>Ehrenamt</h2>
+  ${volunteer.map((v) => entry(v.position, period(v.startDate, v.endDate), esc(v.organization), v.summary, v.highlights)).join('')}</div>` : ''}
+
+  <p class="stand">Stand: ${esc(built)}</p>
+</body>
+</html>`;
 }

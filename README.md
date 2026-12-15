@@ -27,10 +27,10 @@ Voraussetzung: Node.js 22 oder neuer.
 ```bash
 npm install
 npm run validate   # resume.json gegen das Schema prüfen
-npm run build      # Website in dist/ erzeugen
+npm run build      # Website und PDF in dist/ erzeugen
 ```
 
-Danach `dist/index.html` direkt im Browser öffnen.
+Danach `dist/index.html` direkt im Browser öffnen. Das PDF entsteht über Puppeteer (Headless-Chrome); `npm install` lädt dafür beim ersten Mal ein passendes Chrome herunter.
 
 ## Status
 
