@@ -208,13 +208,20 @@ ul.plain li + li { margin-top: 0.35rem; }
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(-45deg);
-  transition: transform 0.15s ease;
 }
+
+/* Animation erst nach dem Laden, damit das Einklappen beim Start nicht sichtbar animiert */
+.ready .more summary::before { transition: transform 0.15s ease; }
 
 .more[open] summary::before { transform: rotate(45deg); }
 .more summary:hover { color: var(--accent-dark); }
 .more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .more .count { font-weight: 400; color: var(--muted); }
+
+/* Nur auf dem Smartphone einklappbar: auf größeren Bildschirmen offen und ohne Umschalter */
+@media (min-width: 761px) {
+  .more.mobile-only summary { display: none; }
+}
 
 /* ---------- Textseiten ---------- */
 

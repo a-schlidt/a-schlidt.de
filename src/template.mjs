@@ -24,9 +24,9 @@ const list = (items = []) =>
 
 // Aufklappbare Liste mit nativem <details>: funktioniert ohne JavaScript
 // und bleibt für Screenreader und Suchmaschinen vollständig lesbar.
-const collapsible = (items = [], label = 'Tätigkeiten') =>
+const collapsible = (items = [], label = 'Tätigkeiten', mobileOnly = false) =>
   items.length
-    ? `<details class="more">
+    ? `<details class="more${mobileOnly ? ' mobile-only' : ''}"${mobileOnly ? ' open' : ''}>
         <summary>${esc(label)} <span class="count">(${items.length})</span></summary>
         ${list(items)}
       </details>`
@@ -53,6 +53,11 @@ const page = ({ title, description, body, basics, built }) => `<!doctype html>
   </footer>
   <script>
     // Beim Drucken alle eingeklappten Tätigkeiten aufklappen
+    // Auf dem Smartphone auch die Inhalte der Ausbildung einklappen
+    if (matchMedia('(max-width: 760px)').matches) {
+      document.querySelectorAll('details.mobile-only').forEach((d) => (d.open = false));
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
     addEventListener('beforeprint', () => {
       document.querySelectorAll('details.more').forEach((d) => (d.open = true));
     });
@@ -127,7 +132,7 @@ export function renderResume(resume, built) {
         </div>
         <p class="org">${esc(e.area)}</p>
         <p class="muted">${esc(e.institution)}</p>
-        ${list(e.courses)}
+        ${collapsible(e.courses, 'Inhalte', true)}
       </article>`
     )
     .join('');
