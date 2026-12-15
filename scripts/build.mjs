@@ -36,7 +36,11 @@ const browser = await puppeteer.launch({
 });
 try {
   const page = await browser.newPage();
-  await page.setContent(renderPdf(resume, built), { waitUntil: 'load' });
+  // Foto als Data-URI einbetten, da die PDF-Vorlage ohne Basis-URL gerendert wird
+  const photo = resume.basics.image
+    ? `data:image/jpeg;base64,${(await readFile(join(root, 'static', resume.basics.image))).toString('base64')}`
+    : '';
+  await page.setContent(renderPdf(resume, built, photo), { waitUntil: 'load' });
   await page.pdf({
     path: join(dist, PDF_FILENAME),
     format: 'A4',

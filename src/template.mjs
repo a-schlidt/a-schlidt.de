@@ -149,9 +149,12 @@ export function renderResume(resume, built) {
   const body = `
   <div class="layout">
     <header class="masthead">
-      <h1>${esc(basics.name)}</h1>
-      <p class="label">${esc(basics.label)}</p>
-      <a class="pdf-link" href="${PDF_FILENAME}" download>Lebenslauf als PDF</a>
+      <div class="masthead-text">
+        <h1>${esc(basics.name)}</h1>
+        <p class="label">${esc(basics.label)}</p>
+        <a class="pdf-link" href="${PDF_FILENAME}" download>Lebenslauf als PDF</a>
+      </div>
+      ${basics.image ? `<img class="photo" src="${esc(basics.image)}" alt="Foto von ${esc(basics.name)}" width="152" height="204">` : ''}
     </header>
     ${sidebar}
     <main class="content">
@@ -227,7 +230,7 @@ export function renderPrivacy(resume, built) {
 
 export const PDF_FILENAME = 'Lebenslauf_Andreas_Schlidt.pdf';
 
-export function renderPdf(resume, built) {
+export function renderPdf(resume, built, photoDataUri = '') {
   const { basics, work = [], education = [], volunteer = [], skills = [], languages = [], certificates = [] } = resume;
 
   const contact = [
@@ -258,12 +261,14 @@ export function renderPdf(resume, built) {
   body { margin: 0; font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #1d2430; }
   h1 { font-size: 22pt; margin: 0; color: #1f3a68; }
   .label { font-size: 12pt; margin: 2pt 0 6pt; color: #2f5597; font-weight: bold; }
-  .contact { font-size: 9.5pt; padding-bottom: 8pt; border-bottom: 2pt solid #2f5597; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12pt; padding-bottom: 8pt; border-bottom: 2pt solid #2f5597; }
+  .contact { font-size: 9.5pt; }
+  .photo { width: 26mm; height: auto; display: block; }
   h2 { font-size: 11.5pt; text-transform: uppercase; letter-spacing: 0.5pt; color: #2f5597; margin: 11pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #c9d3e3; }
   p { margin: 2pt 0; }
   .entry { margin-bottom: 6pt; break-inside: avoid; }
   .head { display: flex; justify-content: space-between; gap: 12pt; }
-  .head span { white-space: nowrap; color: #5b6575; }
+  .head span { white-space: nowrap; color: #5b6575; margin-left: auto; text-align: right; }
   .org { color: #1f3a68; }
   ul { margin: 3pt 0 0; padding-left: 14pt; }
   li { margin: 1pt 0; }
@@ -274,9 +279,14 @@ export function renderPdf(resume, built) {
 </style>
 </head>
 <body>
-  <h1>${esc(basics.name)}</h1>
-  <div class="label">${esc(basics.label)}</div>
-  <div class="contact">${contact}</div>
+  <div class="top">
+    <div>
+      <h1>${esc(basics.name)}</h1>
+      <div class="label">${esc(basics.label)}</div>
+      <div class="contact">${contact}</div>
+    </div>
+    ${photoDataUri ? `<img class="photo" src="${photoDataUri}" alt="Foto">` : ''}
+  </div>
 
   <h2>Profil</h2>
   <p>${esc(basics.summary)}</p>
