@@ -1,0 +1,204 @@
+// HTML-Vorlagen für die Website. Bewusst ohne Abhängigkeiten:
+// reine Template-Strings, damit der Build schlank und nachvollziehbar bleibt.
+
+const esc = (value = '') =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+// "2022-01" -> "01/2022"
+const formatDate = (date) => {
+  if (!date) return '';
+  const [year, month] = date.split('-');
+  return month ? `${month}/${year}` : year;
+};
+
+const period = (start, end) =>
+  `${formatDate(start)} – ${end ? formatDate(end) : 'heute'}`;
+
+const list = (items = []) =>
+  items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
+
+const page = ({ title, description, body, basics, built }) => `<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="notice" role="status">Diese Website befindet sich noch im Aufbau.</div>
+  ${body}
+  <footer class="site-footer">
+    <span>© ${esc(basics.name)}</span>
+    <span>Stand: ${esc(built)}</span>
+    <a href="index.html">Lebenslauf</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </footer>
+</body>
+</html>
+`;
+
+export function renderResume(resume, built) {
+  const { basics, work = [], education = [], volunteer = [], skills = [], languages = [], certificates = [] } = resume;
+  const location = [basics.location?.city, basics.location?.region].filter(Boolean).join(', ');
+
+  const profiles = (basics.profiles || [])
+    .map((p) => `<li><a href="${esc(p.url)}" rel="noopener">${esc(p.network)}</a></li>`)
+    .join('');
+
+  const sidebar = `
+    <aside class="sidebar">
+      <section>
+        <h2>Kontakt</h2>
+        <ul class="plain">
+          ${location ? `<li>${esc(location)}</li>` : ''}
+          ${basics.email ? `<li><a href="mailto:${esc(basics.email)}">${esc(basics.email)}</a></li>` : ''}
+          ${profiles}
+        </ul>
+      </section>
+      <section>
+        <h2>Kenntnisse</h2>
+        ${skills
+          .map(
+            (s) => `<div class="skill">
+              <h3>${esc(s.name)}</h3>
+              <p>${(s.keywords || []).map(esc).join(', ')}</p>
+            </div>`
+          )
+          .join('')}
+      </section>
+      ${languages.length ? `<section>
+        <h2>Sprachen</h2>
+        <ul class="plain">
+          ${languages.map((l) => `<li><strong>${esc(l.language)}</strong> – ${esc(l.fluency)}</li>`).join('')}
+        </ul>
+      </section>` : ''}
+      ${certificates.length ? `<section>
+        <h2>Zertifikate</h2>
+        <ul class="plain">
+          ${certificates.map((c) => `<li>${esc(c.name)}${c.issuer ? ` <span class="muted">(${esc(c.issuer)})</span>` : ''}</li>`).join('')}
+        </ul>
+      </section>` : ''}
+    </aside>`;
+
+  const workHtml = work
+    .map(
+      (w) => `<article class="entry">
+        <div class="entry-head">
+          <h3>${esc(w.position)}</h3>
+          <span class="period">${period(w.startDate, w.endDate)}</span>
+        </div>
+        <p class="org">${esc(w.name)}${w.location ? `, ${esc(w.location)}` : ''}</p>
+        ${w.summary ? `<p>${esc(w.summary)}</p>` : ''}
+        ${list(w.highlights)}
+      </article>`
+    )
+    .join('');
+
+  const educationHtml = education
+    .map(
+      (e) => `<article class="entry">
+        <div class="entry-head">
+          <h3>${esc(e.studyType)}</h3>
+          <span class="period">${period(e.startDate, e.endDate)}</span>
+        </div>
+        <p class="org">${esc(e.area)}</p>
+        <p class="muted">${esc(e.institution)}</p>
+        ${list(e.courses)}
+      </article>`
+    )
+    .join('');
+
+  const volunteerHtml = volunteer
+    .map(
+      (v) => `<article class="entry">
+        <div class="entry-head">
+          <h3>${esc(v.position)}</h3>
+          <span class="period">${period(v.startDate, v.endDate)}</span>
+        </div>
+        <p class="org">${esc(v.organization)}</p>
+        ${v.summary ? `<p>${esc(v.summary)}</p>` : ''}
+        ${list(v.highlights)}
+      </article>`
+    )
+    .join('');
+
+  const body = `
+  <div class="layout">
+    <header class="masthead">
+      <h1>${esc(basics.name)}</h1>
+      <p class="label">${esc(basics.label)}</p>
+    </header>
+    ${sidebar}
+    <main class="content">
+      <section>
+        <h2>Profil</h2>
+        <p>${esc(basics.summary)}</p>
+      </section>
+      <section>
+        <h2>Berufserfahrung</h2>
+        ${workHtml}
+      </section>
+      <section>
+        <h2>Aus- und Weiterbildung</h2>
+        ${educationHtml}
+      </section>
+      ${volunteer.length ? `<section>
+        <h2>Ehrenamt</h2>
+        ${volunteerHtml}
+      </section>` : ''}
+    </main>
+  </div>`;
+
+  return page({
+    title: `${basics.name} – ${basics.label}`,
+    description: `Lebenslauf von ${basics.name}, ${basics.label}`,
+    body,
+    basics,
+    built,
+  });
+}
+
+export function renderPrivacy(resume, built) {
+  const { basics } = resume;
+  const email = esc(basics.email);
+
+  const body = `
+  <main class="text-page">
+    <h1>Datenschutzerklärung</h1>
+
+    <h2>Verantwortlicher</h2>
+    <p>${esc(basics.name)}<br>E-Mail: <a href="mailto:${email}">${email}</a></p>
+
+    <h2>Grundsatz</h2>
+    <p>Diese Website verwendet keine Cookies, kein Tracking, keine Analysewerkzeuge und bindet keine Inhalte externer Anbieter ein. Schriften, Bilder und sonstige Dateien werden ausschließlich vom eigenen Webspace ausgeliefert.</p>
+
+    <h2>Hosting und Server-Logfiles</h2>
+    <p>Die Website wird bei ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, gehostet. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+    <p>Beim Aufruf der Website verarbeitet der Webserver technisch notwendig Ihre IP-Adresse, um die Seite ausliefern zu können. In den Server-Logfiles wird die IP-Adresse vollständig anonymisiert gespeichert. Erfasst werden außerdem Datum und Uhrzeit des Abrufs, die abgerufene Datei, der HTTP-Statuscode sowie Browser- und Betriebssysteminformationen. Die Logfiles werden nach 7 Tagen automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse liegt im sicheren und fehlerfreien Betrieb der Website.</p>
+
+    <h2>Kontakt per E-Mail</h2>
+    <p>Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage auf eine Anstellung oder Zusammenarbeit abzielt, ansonsten Art. 6 Abs. 1 lit. f DSGVO. Die E-Mails werden gelöscht, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+    <h2>Ihre Rechte</h2>
+    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten sowie auf Datenübertragbarkeit und auf Widerspruch gegen die Verarbeitung (Art. 15 bis 21 DSGVO). Wenden Sie sich dazu an die oben genannte E-Mail-Adresse.</p>
+    <p>Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
+
+    <p class="muted">Stand: ${esc(built)}</p>
+  </main>`;
+
+  return page({
+    title: `Datenschutz – ${basics.name}`,
+    description: 'Datenschutzerklärung',
+    body,
+    basics,
+    built,
+  });
+}

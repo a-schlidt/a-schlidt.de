@@ -26,8 +26,11 @@ Voraussetzung: Node.js 22 oder neuer.
 
 ```bash
 npm install
-npm run validate
+npm run validate   # resume.json gegen das Schema prüfen
+npm run build      # Website in dist/ erzeugen
 ```
+
+Danach `dist/index.html` direkt im Browser öffnen.
 
 ## Status
 
