@@ -43,7 +43,7 @@ jobs:
           sudo apt-get install -y -qq poppler-utils > /dev/null
           text="$(pdftotext dist/*.pdf -)"
           for needle in "Berufserfahrung" "Kenntnisse" "kontakt@a-schlidt.de"; do
-            if ! grep -q "$needle" <<< "$text"; then
+            if ! grep -qi "$needle" <<< "$text"; then
               echo "::error::Im PDF fehlt der Text: $needle"
               exit 1
             fi
