@@ -1,0 +1,78 @@
+name: Build und Deployment
+
+on:
+  # Bei jedem Push auf main
+  push:
+    branches: [main]
+  # Manuell über "Run workflow" im Reiter Actions
+  workflow_dispatch:
+  # Monatlich, damit das Stand-Datum aktuell bleibt (1. des Monats, 05:17 Uhr UTC)
+  schedule:
+    - cron: '17 5 1 * *'
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: resume.json prüfen, Website und PDF bauen
+        run: npm run build
+
+      - name: PDF auf auslesbaren Text prüfen (ATS)
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          text="$(pdftotext dist/*.pdf -)"
+          for needle in "Berufserfahrung" "Kenntnisse" "kontakt@a-schlidt.de"; do
+            if ! grep -q "$needle" <<< "$text"; then
+              echo "::error::Im PDF fehlt der Text: $needle"
+              exit 1
+            fi
+          done
+          echo "PDF-Text ist vollständig auslesbar."
+
+      - name: Build-Ergebnis als Artefakt speichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: dist/
+          retention-days: 7
+
+      - name: Auf den Webspace hochladen
+        if: env.SSH_HOST != '' && env.SSH_USER != '' && env.DEPLOY_PATH != ''
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # .htaccess und .htpasswd auf dem Server werden weder überschrieben noch gelöscht
+          rsync -rlz --delete --checksum \
+            --exclude '.htaccess' --exclude '.htpasswd' \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+
+      - name: Hinweis bei fehlender Konfiguration
+        if: env.SSH_HOST == '' || env.SSH_USER == '' || env.DEPLOY_PATH == ''
+        run: echo "::notice::Deployment übersprungen, weil Secrets oder DEPLOY_PATH noch nicht eingerichtet sind."
