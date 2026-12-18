@@ -53,7 +53,7 @@ const page = ({ title, description, body, basics, built }) => `<!doctype html>
   </footer>
   <script>
     // Beim Drucken alle eingeklappten Tätigkeiten aufklappen
-    // Auf dem Smartphone auch die Inhalte der Ausbildung einklappen
+    // Inhalte der Ausbildung: am PC standardmäßig offen, auf dem Smartphone eingeklappt
     if (matchMedia('(max-width: 760px)').matches) {
       document.querySelectorAll('details.mobile-only').forEach((d) => (d.open = false));
     }

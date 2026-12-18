@@ -219,11 +219,6 @@ ul.plain li + li { margin-top: 0.35rem; }
 .more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .more .count { font-weight: 400; color: var(--muted); }
 
-/* Nur auf dem Smartphone einklappbar: auf größeren Bildschirmen offen und ohne Umschalter */
-@media (min-width: 761px) {
-  .more.mobile-only summary { display: none; }
-}
-
 /* ---------- Umschalter Bereiche / Zeitleiste ---------- */
 
 .view-switch {
