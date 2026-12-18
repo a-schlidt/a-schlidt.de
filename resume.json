@@ -41,6 +41,7 @@
       "highlights": [
         "Entwicklung von Funktionen für Bestandsverwaltung, Wareneingang und Warenausgang",
         "Entwicklung und Betreuung von Schnittstellen",
+        "Pflege und Erweiterung bestehender PL/SQL-Prozeduren und -Funktionen sowie Analyse und Behebung von Datenbankfehlern bei Deployments",
         "Entwicklung mobiler und stationärer Masken",
         "Prüfung, Analyse und Erweiterung bestehender JavaScript-Logiken",
         "Integration und Anpassung neuer Scripts auf Basis vorhandener Beispiele und bestehender Anwendungsmuster",
@@ -63,6 +64,7 @@
         "Kommunikation mit dem Einkaufsmodul sowie Verarbeitung von Kunden-, Lieferanten- und Bestelldaten",
         "Anbindung und Nutzung eines Dokumentenmanagementsystems zur Ablage und zum Abruf von Rechnungen und Anhängen",
         "Kommunikation mit Buchhaltungssoftware",
+        "Pflege und Erweiterung bestehender PL/SQL-Prozeduren und -Funktionen",
         "Erstellung von Reports in verschiedenen Modulen",
         "Bearbeitung weiterer Themen im Bereich Buchhaltung",
         "Mitwirkung an der Softwarearchitektur",
