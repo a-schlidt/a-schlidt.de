@@ -494,6 +494,26 @@ ul.plain li + li { margin-top: 0.35rem; }
 #ausbildung .entry { border-left-color: #8aa2c8; }
 .content h2 { margin-bottom: 1rem; }
 
+/* ---------- Symbole ---------- */
+
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.entry h3 { display: flex; align-items: flex-start; gap: 0.5rem; }
+.entry h3 .icon { color: var(--accent); margin-top: 0.12em; }
+#ausbildung .entry h3 .icon { color: #6f8bb8; }
+
+.tl-badge { display: inline-flex; align-items: center; gap: 0.3rem; }
+.tl-badge .icon { width: 0.95em; height: 0.95em; stroke-width: 2; }
+
 /* ================= Mobile Ansicht ================= */
 
 .facts { display: none; }

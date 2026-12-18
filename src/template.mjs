@@ -19,6 +19,18 @@ const formatDate = (date) => {
 const period = (start, end) =>
   `${formatDate(start)} – ${end ? formatDate(end) : 'heute'}`;
 
+// Neutrale, selbst gezeichnete Symbole je Art der Station (Strichgrafik, Farbe über CSS)
+const ICON_PATHS = {
+  work: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+  edu: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/>',
+  vol: '<path d="M12 20s-7-4.3-9-8.4C1.6 8.4 3.6 5 7 5c2 0 3.3 1.2 5 3 1.7-1.8 3-3 5-3 3.4 0 5.4 3.4 4 6.6C19 15.7 12 20 12 20z"/>',
+  break: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6"/><path d="M14 9v6"/>',
+};
+const icon = (key) =>
+  ICON_PATHS[key]
+    ? `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_PATHS[key]}</svg>`
+    : '';
+
 const list = (items = []) =>
   items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
 
@@ -166,7 +178,7 @@ export function renderResume(resume, built) {
     .map(
       (w) => `<article class="entry">
         <div class="entry-head">
-          <h3>${esc(w.position)}</h3>
+          <h3>${icon('work')}<span>${esc(w.position)}</span></h3>
           <span class="period">${period(w.startDate, w.endDate)}</span>
         </div>
         <p class="org">${esc(w.name)}${w.location ? `, ${esc(w.location)}` : ''}</p>
@@ -180,7 +192,7 @@ export function renderResume(resume, built) {
     .map(
       (e) => `<article class="entry">
         <div class="entry-head">
-          <h3>${esc(e.studyType)}</h3>
+          <h3>${icon('edu')}<span>${esc(e.studyType)}</span></h3>
           <span class="period">${period(e.startDate, e.endDate)}</span>
         </div>
         <p class="org">${esc(e.area)}</p>
@@ -194,7 +206,7 @@ export function renderResume(resume, built) {
     .map(
       (v) => `<article class="entry">
         <div class="entry-head">
-          <h3>${esc(v.position)}</h3>
+          <h3>${icon('vol')}<span>${esc(v.position)}</span></h3>
           <span class="period">${period(v.startDate, v.endDate)}</span>
         </div>
         <p class="org">${esc(v.organization)}</p>
@@ -221,7 +233,7 @@ export function renderResume(resume, built) {
             <h3>${esc(i.title)}</h3>
             <span class="period">${period(i.start, i.end)}</span>
           </div>
-          <p class="tl-meta"><span class="tl-badge">${esc(i.type)}${i.parallel ? ' · parallel' : ''}</span></p>
+          <p class="tl-meta"><span class="tl-badge">${icon(i.key)}${esc(i.type)}${i.parallel ? ' · parallel' : ''}</span></p>
           ${i.org ? `<p class="tl-org">${esc(i.org)}</p>` : ''}
         </li>`
       )
