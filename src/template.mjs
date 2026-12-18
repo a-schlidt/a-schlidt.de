@@ -82,11 +82,16 @@ const page = ({ title, description, body, basics, built }) => `<!doctype html>
     if (navLinks.length && 'IntersectionObserver' in window) {
       const setActive = (id) => navLinks.forEach((a) => a.classList.toggle('active', a.hash === '#' + id));
       const seen = new Map();
+      let lockUntil = 0;
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+        if (Date.now() < lockUntil) return;
         const first = navLinks.map((a) => a.hash.slice(1)).find((id) => seen.get(id));
         if (first) setActive(first);
       }, { rootMargin: '-110px 0px -55% 0px' });
+      // Nach einem Klick den gewählten Punkt markiert lassen, auch wenn am Desktop
+      // Seitenleiste und Hauptbereich gleichzeitig sichtbar sind
+      navLinks.forEach((a) => a.addEventListener('click', () => { lockUntil = Date.now() + 1200; setActive(a.hash.slice(1)); }));
       navLinks.forEach((a) => { const t = document.querySelector(a.hash); if (t) io.observe(t); });
       // Liegt das Ziel in der gerade ausgeblendeten Ansicht, zur Zeitleiste springen
       navLinks.forEach((a) => a.addEventListener('click', (ev) => {
@@ -233,15 +238,15 @@ export function renderResume(resume, built) {
         <strong>${esc(basics.name)}</strong>
         <span>${esc(basics.label)}</span>
       </div>
+      <nav class="sticky-nav">
+        <a href="#profil" tabindex="-1">Profil</a>
+        <a href="#erfahrung" tabindex="-1">Erfahrung</a>
+        <a href="#ausbildung" tabindex="-1">Ausbildung</a>
+        <a href="#kenntnisse" tabindex="-1">Kenntnisse</a>
+        <a href="#kontakt" tabindex="-1">Kontakt</a>
+      </nav>
       <a class="sticky-pdf" href="${PDF_FILENAME}" download tabindex="-1">PDF</a>
     </div>
-    <nav class="sticky-nav">
-      <a href="#profil" tabindex="-1">Profil</a>
-      <a href="#erfahrung" tabindex="-1">Erfahrung</a>
-      <a href="#ausbildung" tabindex="-1">Ausbildung</a>
-      <a href="#kenntnisse" tabindex="-1">Kenntnisse</a>
-      <a href="#kontakt" tabindex="-1">Kontakt</a>
-    </nav>
   </div>`;
 
   // Berufsjahre aus den Stationen als Softwareentwickler

@@ -277,9 +277,30 @@ ul.plain li + li { margin-top: 0.35rem; }
   text-overflow: ellipsis;
 }
 
+.sticky-nav {
+  display: flex;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+
+.sticky-nav a {
+  flex: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.2rem 0;
+}
+
+.sticky-nav a:hover { color: var(--accent); }
+.sticky-nav a.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+
+[id] { scroll-margin-top: 80px; }
+#view-timeline { scroll-margin-top: 80px; }
+
 .sticky-pdf {
   flex: none;
-  margin-left: auto;
+  margin-left: 1.5rem;
   padding: 0.35rem 0.8rem;
   background: var(--accent);
   color: #ffffff;
@@ -290,6 +311,10 @@ ul.plain li + li { margin-top: 0.35rem; }
 }
 
 .sticky-pdf:hover { background: var(--accent-dark); color: #ffffff; }
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .sticky-text span { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .sticky-bar, .scrolled .sticky-bar { transition: none; }
@@ -469,7 +494,6 @@ ul.plain li + li { margin-top: 0.35rem; }
 /* ================= Mobile Ansicht ================= */
 
 .facts { display: none; }
-.sticky-nav { display: none; }
 
 .chips { list-style: none; margin: 0.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .chips li {
@@ -513,25 +537,21 @@ ul.plain li + li { margin-top: 0.35rem; }
   .entry { padding: 0.85rem 0.9rem 0.75rem; }
   .entry + .entry { margin-top: 0.85rem; }
 
-  /* Navigation in der mitlaufenden Leiste */
+  /* Navigation in der mitlaufenden Leiste: eigene Zeile unter dem Namen */
+  .sticky-inner { flex-wrap: wrap; row-gap: 0.35rem; padding-bottom: 0; }
   .sticky-nav {
-    display: flex;
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
     gap: 1.1rem;
     overflow-x: auto;
-    padding: 0 16px 0.45rem;
+    padding-bottom: 0.4rem;
     scrollbar-width: none;
   }
   .sticky-nav::-webkit-scrollbar { display: none; }
-  .sticky-nav a {
-    flex: none;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--muted);
-    text-decoration: none;
-  }
-  .sticky-nav a.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
-  #view-timeline { scroll-margin-top: 100px; }
-  [id] { scroll-margin-top: 100px; }
+  .sticky-nav a { font-size: 0.85rem; }
+  .sticky-pdf { margin-left: auto; }
+  [id], #view-timeline { scroll-margin-top: 100px; }
 }
 
 /* Beim Drucken der Website schlichte Einträge ohne Karten */
