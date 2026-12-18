@@ -13,12 +13,49 @@ Persönliche CV-Website von Andreas Schlidt, statisch generiert aus einer [JSON-
 
 | Pfad | Inhalt |
 | --- | --- |
-| `resume.json` | Lebenslaufdaten nach dem JSON-Resume-Schema |
-| `src/` | Layout: HTML-Vorlage, CSS, Schriften |
-| `static/` | Statische Dateien wie Datenschutzseite und Favicon |
-| `scripts/` | Build-Skripte für HTML und PDF |
+| `resume.json` | Lebenslaufdaten nach dem JSON-Resume-Schema, plus eigene Felder (siehe unten) |
+| `src/template.mjs` | HTML-Vorlagen für Website, Datenschutzseite und PDF |
+| `src/style.css` | Gestaltung der Website |
+| `static/` | Dateien, die unverändert ausgeliefert werden: Foto (`foto.jpg`), Favicon |
+| `scripts/build.mjs` | Build: erzeugt HTML und PDF, versieht Verweise mit Versionsparametern |
 | `.github/workflows/` | GitHub Actions |
 | `dist/` | Build-Ergebnis (nicht eingecheckt) |
+
+## Daten pflegen
+
+Alle Inhalte stehen in `resume.json`. Die Standardbereiche folgen dem [JSON-Resume-Schema](https://jsonresume.org/schema): `basics`, `work`, `volunteer`, `education`, `certificates`, `skills`, `languages`.
+
+Bei `work` und `volunteer` erscheinen die `highlights` als Tätigkeiten, bei `education` die `courses` als Inhalte. Datumsangaben im Format `JJJJ-MM`; ohne `endDate` wird „heute“ angezeigt. Das Foto liegt unter `static/` und wird über `basics.image` eingebunden.
+
+### Eigene Felder
+
+Felder mit Unterstrich gehören nicht zum Schema. Die Prüfung mit `npm run validate` lässt sie zu, fremde Themes ignorieren sie. Sie werden nur von dieser Vorlage ausgewertet.
+
+| Feld | Zweck | Wo sichtbar |
+| --- | --- | --- |
+| `_keySkills` | Liste der wichtigsten Schlagworte | Kopf (Desktop), Steckbrief (Smartphone) |
+| `_careerBreaks` | Auszeiten mit `title`, `startDate`, `endDate`, `summary` | Nur in der Zeitleiste |
+| `_additional` | Weitere Angaben mit `label` und `value`, z. B. Führerschein | Seitenleiste und PDF |
+| `_certificatesInProgress` | Zertifikate in Vorbereitung, gleicher Aufbau wie `certificates` | Nirgends, nur als Merkposten |
+
+**Zertifikat bestanden:** Eintrag aus `_certificatesInProgress` nach `certificates` verschieben und möglichst `date` (`JJJJ-MM`) und `url` (Nachweis) ergänzen.
+
+### Automatisch erzeugte Angaben
+
+- **Stand-Datum** auf Website und im PDF: Datum des Builds.
+- **Berufsjahre** („11+ Jahre Java-Entwicklung“): Summe der Stationen in `work`, deren Position „Software“ enthält.
+
+## Website
+
+- **Standardansicht nach Bereichen**, wahlweise als **Zeitleiste** (Umschalter über der Berufserfahrung). Ohne JavaScript bleibt die Ansicht nach Bereichen.
+- **Mitlaufende Kopfleiste** mit Sprungnavigation, sobald der Name aus dem Bild scrollt.
+- **Tätigkeiten** sind eingeklappt, **Ausbildungsinhalte** am PC offen und auf dem Smartphone eingeklappt.
+- **Smartphone:** Steckbrief unter dem Kopf, Profiltext gekürzt mit „Mehr lesen“.
+- Beim Drucken über den Browser wird alles aufgeklappt und ohne Navigation ausgegeben.
+
+## PDF
+
+Das PDF ist bewusst einfach gehalten, damit Bewerbermanagement-Systeme (ATS) es zuverlässig auslesen: einspaltig, Standardüberschriften, keine Symbole, keine Inhalte in Kopf- oder Fußzeile. Alle Tätigkeiten sind ausgeschrieben. Als Kontakt stehen nur Ort, E-Mail und Profil-Links darin. Die GitHub Action prüft bei jedem Build, ob der Text auslesbar ist.
 
 ## Lokale Entwicklung
 
@@ -30,7 +67,7 @@ npm run validate   # resume.json gegen das Schema prüfen
 npm run build      # Website und PDF in dist/ erzeugen
 ```
 
-Danach `dist/index.html` direkt im Browser öffnen. Das PDF entsteht über Puppeteer (Headless-Chrome); `npm install` lädt dafür beim ersten Mal ein passendes Chrome herunter.
+Danach `dist/index.html` direkt im Browser öffnen. Kleine Änderungen an `resume.json` gehen auch direkt im Browser auf GitHub; das Deployment startet dann automatisch. Das PDF entsteht über Puppeteer (Headless-Chrome); `npm install` lädt dafür beim ersten Mal ein passendes Chrome herunter.
 
 ## Deployment
 
