@@ -64,6 +64,7 @@
         "Kommunikation mit dem Einkaufsmodul sowie Verarbeitung von Kunden-, Lieferanten- und Bestelldaten",
         "Anbindung und Nutzung eines Dokumentenmanagementsystems zur Ablage und zum Abruf von Rechnungen und Anhängen",
         "Kommunikation mit Buchhaltungssoftware",
+        "Datenkontrolle und Ableitung von Datenstrukturen in der MS-SQL-Datenbank des ERP-Systems OneC der russischen Standorte",
         "Pflege und Erweiterung bestehender PL/SQL-Prozeduren und -Funktionen",
         "Erstellung von Reports in verschiedenen Modulen",
         "Bearbeitung weiterer Themen im Bereich Buchhaltung",
