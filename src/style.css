@@ -76,6 +76,7 @@ a:hover { color: var(--accent-dark); }
   border-left: 1px solid var(--line);
 }
 .masthead-facts p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.facts-current a { color: var(--accent); font-weight: 600; }
 .masthead-facts .chips { justify-content: flex-start; }
 
 @media (max-width: 1000px) {

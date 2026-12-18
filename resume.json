@@ -28,7 +28,8 @@
         "username": "Andreas_Schlidt2",
         "url": "https://www.xing.com/profile/Andreas_Schlidt2"
       }
-    ]
+    ],
+    "_availableFrom": "2027-02"
   },
   "work": [
     {
@@ -138,15 +139,17 @@
     {
       "institution": "App Akademie GmbH",
       "area": "Moderne Anwendungsentwicklung – KI-gestützte Softwareentwicklung",
-      "studyType": "Weiterbildung (voraussichtlicher Abschluss 01/2027)",
+      "studyType": "Weiterbildung",
       "startDate": "2026-09",
+      "_expectedEndDate": "2027-01",
       "courses": [
         "AI-First Development, KI-gestützte Softwareentwicklung und Agent Coding",
         "Cloud-Datenbanken und moderne Cloud-Technologien",
         "Human-AI-Interaction und KI-gestützte Entwicklungsprozesse",
         "Context Engineering (RAG, MCP)",
         "Professionelle Anwendungspraxis: Entwicklung moderner Software mit KI und Aufbau eines GitHub-Projektportfolios"
-      ]
+      ],
+      "_currentLabel": "Weiterbildung KI-gestützte Softwareentwicklung"
     },
     {
       "institution": "Mettenmeier GmbH / FGE Trainingscenter, Paderborn",

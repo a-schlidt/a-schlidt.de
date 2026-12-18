@@ -35,6 +35,29 @@ const icon = (key) =>
 // (offiziell empfohlen: work-Eintrag als "Career Break"; type ist eine erlaubte Erweiterung)
 const isBreak = (w) => w.type === 'break';
 
+// Titel einer Ausbildung, bei laufenden Einträgen mit voraussichtlichem Abschluss
+const eduTitle = (e) =>
+  e._expectedEndDate && !e.endDate
+    ? `${e.studyType} (voraussichtlicher Abschluss ${formatDate(e._expectedEndDate)})`
+    : e.studyType;
+
+// Hinweis „Aktuell“ bzw. „Verfügbar ab“ für Kopf und Steckbrief.
+// Laufend = Ausbildung oder Stelle ohne Enddatum (Auszeiten ausgenommen).
+const currentStatus = (resume) => {
+  const running = [
+    ...(resume.education || []).map((e, i) => ({ e, id: `edu-${i}`, label: e._currentLabel || [e.studyType, e.area].filter(Boolean).join(' '), until: e._expectedEndDate })),
+    ...(resume.work || []).map((w, i) => ({ e: w, id: `work-${i}`, label: w._currentLabel || [w.position, w.name].filter(Boolean).join(' bei '), until: w._expectedEndDate })),
+  ].filter((x) => !x.e.endDate && x.e.type !== 'break');
+  if (running.length) {
+    const r = running[0];
+    return `<p class="facts-current"><strong>Aktuell:</strong> <a href="#${r.id}">${esc(r.label)}</a>${r.until ? ` (bis ${formatDate(r.until)})` : ''}</p>`;
+  }
+  const from = resume.basics?._availableFrom;
+  if (!from) return '';
+  const today = new Date().toISOString().slice(0, 7);
+  return `<p class="facts-current"><strong>${from <= today ? 'Ab sofort verfügbar' : `Verfügbar ab ${formatDate(from)}`}</strong></p>`;
+};
+
 const list = (items = []) =>
   items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
 
@@ -180,7 +203,7 @@ export function renderResume(resume, built) {
 
   const workHtml = work
     .map(
-      (w) => `<article class="entry${isBreak(w) ? ' entry-break' : ''}">
+      (w, i) => `<article class="entry${isBreak(w) ? ' entry-break' : ''}" id="work-${i}">
         <div class="entry-head">
           <h3>${icon(isBreak(w) ? 'break' : 'work')}<span>${esc(w.position)}</span></h3>
           <span class="period">${period(w.startDate, w.endDate)}</span>
@@ -194,9 +217,9 @@ export function renderResume(resume, built) {
 
   const educationHtml = education
     .map(
-      (e) => `<article class="entry">
+      (e, i) => `<article class="entry" id="edu-${i}">
         <div class="entry-head">
-          <h3>${icon('edu')}<span>${esc(e.studyType)}</span></h3>
+          <h3>${icon('edu')}<span>${esc(eduTitle(e))}</span></h3>
           <span class="period">${period(e.startDate, e.endDate)}</span>
         </div>
         <p class="org">${esc(e.area)}</p>
@@ -227,7 +250,7 @@ export function renderResume(resume, built) {
         ? { type: 'Auszeit', key: 'break', title: w.position, org: w.summary, start: w.startDate, end: w.endDate }
         : { type: 'Beruf', key: 'work', title: w.position, org: [w.name, w.location].filter(Boolean).join(', '), start: w.startDate, end: w.endDate }
     ),
-    ...education.map((e) => ({ type: 'Ausbildung', key: 'edu', title: e.studyType, org: [e.area, e.institution].filter(Boolean).join(' · '), start: e.startDate, end: e.endDate })),
+    ...education.map((e) => ({ type: 'Ausbildung', key: 'edu', title: eduTitle(e), org: [e.area, e.institution].filter(Boolean).join(' · '), start: e.startDate, end: e.endDate })),
     ...volunteer.map((v) => ({ type: 'Ehrenamt', key: 'vol', title: v.position, org: v.organization, start: v.startDate, end: v.endDate, parallel: true })),
   ].sort((a, b) => b.start.localeCompare(a.start));
 
@@ -273,6 +296,7 @@ export function renderResume(resume, built) {
   const years = Math.floor(work.filter((w) => /software/i.test(w.position)).reduce((n, w) => n + months(w.startDate, w.endDate || today), 0) / 12);
   // Schlagworte für den Steckbrief: in resume.json unter _keySkills pflegbar
   const topSkills = resume._keySkills || [];
+  const status = currentStatus(resume);
 
   const body = `${stickyBar}
   <div class="layout">
@@ -284,13 +308,13 @@ export function renderResume(resume, built) {
       </div>
       ${basics.image ? `<img class="photo" src="${esc(basics.image)}" alt="Foto von ${esc(basics.name)}" width="152" height="204">` : ''}
       <div class="masthead-facts">
-        <p class="facts-years"><strong>${years}+ Jahre</strong> Java-Entwicklung</p>
+        ${status}<p class="facts-years"><strong>${years}+ Jahre</strong> Java-Entwicklung</p>
         ${topSkills.length ? `<ul class="chips chips-light">${topSkills.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
       </div>
     </header>
     <section class="facts" aria-label="Kurzprofil">
       <p class="facts-line">${esc(basics.location?.city || '')} · <a href="mailto:${esc(basics.email)}">${esc(basics.email)}</a></p>
-      <p class="facts-years"><strong>${years}+ Jahre</strong> Java-Entwicklung</p>
+      ${status}<p class="facts-years"><strong>${years}+ Jahre</strong> Java-Entwicklung</p>
       ${topSkills.length ? `<ul class="chips chips-light">${topSkills.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
     </section>
     ${sidebar}
@@ -456,7 +480,7 @@ export function renderPdf(resume, built, photoDataUri = '') {
   <h2>Ausbildung und Weiterbildung</h2>
   ${education
     .map((e) =>
-      entry(e.studyType, period(e.startDate, e.endDate), `${esc(e.area)}<br>${esc(e.institution)}`, null, e.courses)
+      entry(eduTitle(e), period(e.startDate, e.endDate), `${esc(e.area)}<br>${esc(e.institution)}`, null, e.courses)
     )
     .join('')}
 
