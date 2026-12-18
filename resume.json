@@ -32,6 +32,13 @@
   },
   "work": [
     {
+      "position": "Berufliche Auszeit",
+      "type": "break",
+      "startDate": "2026-01",
+      "endDate": "2026-08",
+      "summary": "Bewusste berufliche Auszeit zur Neuausrichtung: Zeit für Familie und Reflexion sowie Abschluss privater Projekte. Im Anschluss gezielte Weiterbildung in KI-gestützter Softwareentwicklung."
+    },
+    {
       "name": "proLogistik GmbH",
       "location": "Dortmund",
       "position": "Software Engineer",
@@ -77,6 +84,13 @@
       ]
     },
     {
+      "position": "Berufseinstiegsphase",
+      "type": "break",
+      "startDate": "2013-03",
+      "endDate": "2014-01",
+      "summary": "Orientierung nach dem Bachelorabschluss, anschließend Kompetenztraining als Vorbereitung auf den Berufseinstieg. Nebenbei IT-Unterstützung im privaten Umfeld: Administration und Pflege von Rechnern, Hardware sowie Konfiguration von Smartphones."
+    },
+    {
       "name": "Agentur CMS Merkens",
       "position": "Praxisphase im Studium",
       "startDate": "2012-05",
@@ -105,20 +119,6 @@
         "Betreuung und Pflege",
         "Sprecher der Zivildienstleistenden"
       ]
-    }
-  ],
-  "_careerBreaks": [
-    {
-      "title": "Berufliche Auszeit",
-      "startDate": "2026-01",
-      "endDate": "2026-08",
-      "summary": "Bewusste berufliche Auszeit zur Neuausrichtung: Zeit für Familie und Reflexion sowie Abschluss privater Projekte. Im Anschluss gezielte Weiterbildung in KI-gestützter Softwareentwicklung."
-    },
-    {
-      "title": "Berufliche Neuorientierung",
-      "startDate": "2013-03",
-      "endDate": "2014-01",
-      "summary": "Orientierungsphase nach dem Studium. Dabei Unterstützung von Freunden und Bekannten bei IT-Themen: Administration und Pflege von Rechnern, Hardware sowie Konfiguration von Smartphones."
     }
   ],
   "volunteer": [

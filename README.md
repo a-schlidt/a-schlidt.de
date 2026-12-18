@@ -34,9 +34,10 @@ Felder mit Unterstrich gehören nicht zum Schema. Die Prüfung mit `npm run vali
 | Feld | Zweck | Wo sichtbar |
 | --- | --- | --- |
 | `_keySkills` | Liste der wichtigsten Schlagworte | Kopf (Desktop), Steckbrief (Smartphone) |
-| `_careerBreaks` | Auszeiten mit `title`, `startDate`, `endDate`, `summary` | Nur in der Zeitleiste |
 | `_additional` | Weitere Angaben mit `label` und `value`, z. B. Führerschein | Seitenleiste und PDF |
 | `_certificatesInProgress` | Zertifikate in Vorbereitung, gleicher Aufbau wie `certificates` | Nirgends, nur als Merkposten |
+
+**Auszeiten:** stehen als normale Einträge in `work`, mit `position` (z. B. „Berufliche Auszeit“), `startDate`, `endDate`, `summary` und dem eigenen Feld `"type": "break"`. So empfiehlt es auch die JSON-Resume-Dokumentation (Auszeit als work-Eintrag). Diese Vorlage stellt sie zurückgenommen dar (grau, gestrichelt, Pausensymbol); fremde Themes zeigen sie als normale Station. Für die Berufsjahre zählen sie nicht.
 
 **Zertifikat bestanden:** Eintrag aus `_certificatesInProgress` nach `certificates` verschieben und möglichst `date` (`JJJJ-MM`) und `url` (Nachweis) ergänzen.
 

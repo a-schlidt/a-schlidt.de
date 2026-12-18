@@ -506,6 +506,17 @@ ul.plain li + li { margin-top: 0.35rem; }
 }
 .entry + .entry { margin-top: 1rem; }
 #ausbildung .entry { border-left-color: #8aa2c8; }
+
+/* Auszeiten: zurückgenommen, gestrichelt */
+.entry-break {
+  background: transparent;
+  border-style: dashed;
+  border-color: #c9d0db;
+  border-left: 4px dashed #aab4c3;
+}
+.entry-break h3 { color: var(--muted); }
+.entry.entry-break h3 .icon { color: #8f9aab; }
+.entry-break p { color: var(--muted); }
 .content h2 { margin-bottom: 1rem; }
 
 /* ---------- Symbole ---------- */

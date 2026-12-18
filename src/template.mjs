@@ -31,6 +31,10 @@ const icon = (key) =>
     ? `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_PATHS[key]}</svg>`
     : '';
 
+// Auszeiten stehen als normale work-Einträge mit dem eigenen Feld "type": "break"
+// (offiziell empfohlen: work-Eintrag als "Career Break"; type ist eine erlaubte Erweiterung)
+const isBreak = (w) => w.type === 'break';
+
 const list = (items = []) =>
   items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
 
@@ -176,12 +180,12 @@ export function renderResume(resume, built) {
 
   const workHtml = work
     .map(
-      (w) => `<article class="entry">
+      (w) => `<article class="entry${isBreak(w) ? ' entry-break' : ''}">
         <div class="entry-head">
-          <h3>${icon('work')}<span>${esc(w.position)}</span></h3>
+          <h3>${icon(isBreak(w) ? 'break' : 'work')}<span>${esc(w.position)}</span></h3>
           <span class="period">${period(w.startDate, w.endDate)}</span>
         </div>
-        <p class="org">${esc(w.name)}${w.location ? `, ${esc(w.location)}` : ''}</p>
+        ${w.name ? `<p class="org">${esc(w.name)}${w.location ? `, ${esc(w.location)}` : ''}</p>` : ''}
         ${w.summary ? `<p>${esc(w.summary)}</p>` : ''}
         ${collapsible(w.highlights)}
       </article>`
@@ -217,11 +221,13 @@ export function renderResume(resume, built) {
     .join('');
 
   // Zeitleiste: alle Stationen chronologisch (neueste zuerst), Ehrenamt als parallele Spur
-  const breaks = resume._careerBreaks || [];
   const timelineItems = [
-    ...work.map((w) => ({ type: 'Beruf', key: 'work', title: w.position, org: [w.name, w.location].filter(Boolean).join(', '), start: w.startDate, end: w.endDate })),
+    ...work.map((w) =>
+      isBreak(w)
+        ? { type: 'Auszeit', key: 'break', title: w.position, org: w.summary, start: w.startDate, end: w.endDate }
+        : { type: 'Beruf', key: 'work', title: w.position, org: [w.name, w.location].filter(Boolean).join(', '), start: w.startDate, end: w.endDate }
+    ),
     ...education.map((e) => ({ type: 'Ausbildung', key: 'edu', title: e.studyType, org: [e.area, e.institution].filter(Boolean).join(' · '), start: e.startDate, end: e.endDate })),
-    ...breaks.map((b) => ({ type: 'Auszeit', key: 'break', title: b.title, org: b.summary, start: b.startDate, end: b.endDate })),
     ...volunteer.map((v) => ({ type: 'Ehrenamt', key: 'vol', title: v.position, org: v.organization, start: v.startDate, end: v.endDate, parallel: true })),
   ].sort((a, b) => b.start.localeCompare(a.start));
 
@@ -384,11 +390,15 @@ export function renderPdf(resume, built, photoDataUri = '') {
     .filter(Boolean)
     .join('<br>');
 
-  const entry = (title, dates, org, summary, items) => `
-    <div class="entry">
-      <div class="head"><strong>${esc(title)}</strong><span>${dates}</span></div>
-      ${org ? `<div class="org">${org}</div>` : ''}
-      ${summary ? `<p>${esc(summary)}</p>` : ''}
+  // Kurze Einträge bleiben am Stück. Lange Einträge dürfen über einen Seitenumbruch
+  // laufen, der Kopf (Titel, Firma, Einleitung) bleibt aber immer zusammen und beim ersten Punkt.
+  const entry = (title, dates, org, summary, items = []) => `
+    <div class="entry${(items || []).length > 5 ? ' long' : ''}">
+      <div class="keep">
+        <div class="head"><strong>${esc(title)}</strong><span>${dates}</span></div>
+        ${org ? `<div class="org">${org}</div>` : ''}
+        ${summary ? `<p>${esc(summary)}</p>` : ''}
+      </div>
       ${list(items)}
     </div>`;
 
@@ -409,6 +419,9 @@ export function renderPdf(resume, built, photoDataUri = '') {
   h2 { font-size: 11.5pt; text-transform: uppercase; letter-spacing: 0.5pt; color: #2f5597; margin: 11pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #c9d3e3; }
   p { margin: 2pt 0; }
   .entry { margin-bottom: 6pt; break-inside: avoid; }
+  .entry.long { break-inside: auto; }
+  .keep { break-inside: avoid; break-after: avoid; }
+  li { break-inside: avoid; }
   .head { display: flex; justify-content: space-between; gap: 12pt; }
   .head span { white-space: nowrap; color: #5b6575; margin-left: auto; text-align: right; }
   .org { color: #1f3a68; }
@@ -436,7 +449,7 @@ export function renderPdf(resume, built, photoDataUri = '') {
   <h2>Berufserfahrung</h2>
   ${work
     .map((w) =>
-      entry(w.position, period(w.startDate, w.endDate), `${esc(w.name)}${w.location ? `, ${esc(w.location)}` : ''}`, w.summary, w.highlights)
+      entry(w.position, period(w.startDate, w.endDate), w.name ? `${esc(w.name)}${w.location ? `, ${esc(w.location)}` : ''}` : '', w.summary, w.highlights)
     )
     .join('')}
 
@@ -446,6 +459,9 @@ export function renderPdf(resume, built, photoDataUri = '') {
       entry(e.studyType, period(e.startDate, e.endDate), `${esc(e.area)}<br>${esc(e.institution)}`, null, e.courses)
     )
     .join('')}
+
+  ${volunteer.length ? `<div class="block"><h2>Ehrenamt</h2>
+  ${volunteer.map((v) => entry(v.position, period(v.startDate, v.endDate), esc(v.organization), v.summary, v.highlights)).join('')}</div>` : ''}
 
   <h2>Kenntnisse</h2>
   <div class="skills">
@@ -460,9 +476,6 @@ export function renderPdf(resume, built, photoDataUri = '') {
 
   ${additional.length ? `<div class="block"><h2>Weitere Angaben</h2>
   <p>${additional.map((a) => `${esc(a.label)}: ${esc(a.value)}`).join(' &nbsp;|&nbsp; ')}</p></div>` : ''}
-
-  ${volunteer.length ? `<div class="block"><h2>Ehrenamt</h2>
-  ${volunteer.map((v) => entry(v.position, period(v.startDate, v.endDate), esc(v.organization), v.summary, v.highlights)).join('')}</div>` : ''}
 
   <p class="stand">Stand: ${esc(built)}</p>
 </body>
