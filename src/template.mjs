@@ -70,6 +70,13 @@ const page = ({ title, description, body, basics, built }) => `<!doctype html>
         sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       });
     }
+    // Kompakten Kopf einblenden, sobald der Name aus dem sichtbaren Bereich scrollt
+    const name = document.querySelector('.masthead h1');
+    if (name && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        document.documentElement.classList.toggle('scrolled', !e.isIntersecting && e.boundingClientRect.top < 0);
+      }).observe(name);
+    }
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
     addEventListener('beforeprint', () => {
       document.querySelectorAll('details.more').forEach((d) => (d.open = true));
@@ -194,7 +201,21 @@ export function renderResume(resume, built) {
       .join('')}
   </ol>`;
 
-  const body = `
+  // Kompakter Kopf, der beim Scrollen oben stehen bleibt. Doppelt den Kopf nur optisch,
+  // daher für Screenreader und Tastatur ausgeblendet.
+  const stickyBar = `
+  <div class="sticky-bar" aria-hidden="true">
+    <div class="sticky-inner">
+      ${basics.image ? `<img src="${esc(basics.image)}" alt="" width="40" height="40">` : ''}
+      <div class="sticky-text">
+        <strong>${esc(basics.name)}</strong>
+        <span>${esc(basics.label)}</span>
+      </div>
+      <a class="sticky-pdf" href="${PDF_FILENAME}" download tabindex="-1">PDF</a>
+    </div>
+  </div>`;
+
+  const body = `${stickyBar}
   <div class="layout">
     <header class="masthead">
       <div class="masthead-text">

@@ -219,6 +219,82 @@ ul.plain li + li { margin-top: 0.35rem; }
 .more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .more .count { font-weight: 400; color: var(--muted); }
 
+/* ---------- Mitlaufender Kopf ---------- */
+
+.sticky-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--card);
+  border-bottom: 3px solid var(--accent);
+  box-shadow: 0 2px 10px rgba(20, 30, 50, 0.12);
+  transform: translateY(-110%);
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.scrolled .sticky-bar {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.2s ease, visibility 0s;
+}
+
+.sticky-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.5rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sticky-bar img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 1px solid var(--line);
+}
+
+.sticky-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.sticky-text strong { font-size: 1.05rem; }
+
+.sticky-text span {
+  font-size: 0.85rem;
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sticky-pdf {
+  flex: none;
+  margin-left: auto;
+  padding: 0.35rem 0.8rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sticky-pdf:hover { background: var(--accent-dark); color: #ffffff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-bar, .scrolled .sticky-bar { transition: none; }
+}
+
 /* ---------- Umschalter Bereiche / Zeitleiste ---------- */
 
 .view-switch {
@@ -357,13 +433,17 @@ ul.plain li + li { margin-top: 0.35rem; }
   .sidebar { padding: 1.75rem 16px; }
   .text-page { margin: 0; padding: 1.75rem 16px; box-shadow: none; }
   .site-footer { margin-top: 1.5rem; }
+  .sticky-inner { padding: 0.45rem 16px; gap: 0.6rem; }
+  .sticky-bar img { width: 36px; height: 36px; }
+  .sticky-text strong { font-size: 1rem; }
+  .sticky-text span { font-size: 0.8rem; }
 }
 
 /* ---------- Druck ---------- */
 
 @media print {
   body { background: #fff; font-size: 11pt; }
-  .notice, .site-footer, .pdf-link, .view-switch, #view-timeline { display: none !important; }
+  .notice, .site-footer, .pdf-link, .view-switch, #view-timeline, .sticky-bar { display: none !important; }
   #view-areas { display: block !important; }
   .layout { margin: 0; box-shadow: none; max-width: none; }
   .sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
