@@ -242,8 +242,8 @@ export function renderResume(resume, built) {
         <a href="#profil" tabindex="-1">Profil</a>
         <a href="#erfahrung" tabindex="-1">Erfahrung</a>
         <a href="#ausbildung" tabindex="-1">Ausbildung</a>
-        <a href="#kenntnisse" tabindex="-1">Kenntnisse</a>
         <a href="#kontakt" tabindex="-1">Kontakt</a>
+        <a href="#kenntnisse" tabindex="-1">Kenntnisse</a>
       </nav>
       <a class="sticky-pdf" href="${PDF_FILENAME}" download tabindex="-1">PDF</a>
     </div>
