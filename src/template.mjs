@@ -277,6 +277,10 @@ export function renderResume(resume, built) {
         <a class="pdf-link" href="${PDF_FILENAME}" download>Lebenslauf als PDF</a>
       </div>
       ${basics.image ? `<img class="photo" src="${esc(basics.image)}" alt="Foto von ${esc(basics.name)}" width="152" height="204">` : ''}
+      <div class="masthead-facts">
+        <p class="facts-years"><strong>${years}+ Jahre</strong> Java-Entwicklung</p>
+        ${topSkills.length ? `<ul class="chips chips-light">${topSkills.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
+      </div>
     </header>
     <section class="facts" aria-label="Kurzprofil">
       <p class="facts-line">${esc(basics.location?.city || '')} · <a href="mailto:${esc(basics.email)}">${esc(basics.email)}</a></p>

@@ -68,6 +68,20 @@ a:hover { color: var(--accent-dark); }
 /* Foto links vom Namen, wie in der mitlaufenden Leiste */
 .masthead .photo { order: -1; }
 
+/* Schlagworte rechts im Kopf (nur auf breiten Bildschirmen) */
+.masthead-facts {
+  margin-left: auto;
+  max-width: 340px;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--line);
+}
+.masthead-facts p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.masthead-facts .chips { justify-content: flex-start; }
+
+@media (max-width: 1000px) {
+  .masthead-facts { display: none; }
+}
+
 .masthead h1 {
   margin: 0;
   font-size: 2.2rem;
@@ -472,7 +486,7 @@ ul.plain li + li { margin-top: 0.35rem; }
 
 @media print {
   body { background: #fff; font-size: 11pt; }
-  .notice, .site-footer, .pdf-link, .view-switch, #view-timeline, .sticky-bar { display: none !important; }
+  .notice, .site-footer, .pdf-link, .view-switch, #view-timeline, .sticky-bar, .masthead-facts { display: none !important; }
   #view-areas { display: block !important; }
   .layout { margin: 0; box-shadow: none; max-width: none; }
   .sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
