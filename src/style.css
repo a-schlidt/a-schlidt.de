@@ -58,12 +58,15 @@ a:hover { color: var(--accent-dark); }
 .masthead {
   grid-area: masthead;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  gap: 1.5rem;
+  gap: 2rem;
   padding: 2.5rem 2.5rem 2rem;
   border-bottom: 4px solid var(--accent);
 }
+
+/* Foto links vom Namen, wie in der mitlaufenden Leiste */
+.masthead .photo { order: -1; }
 
 .masthead h1 {
   margin: 0;
