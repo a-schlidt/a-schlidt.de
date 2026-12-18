@@ -453,7 +453,20 @@ ul.plain li + li { margin-top: 0.35rem; }
 }
 
 
-/* ================= Vorschlag mobile Ansicht ================= */
+/* ---------- Stationen als Karten (alle Bildschirmgrößen) ---------- */
+
+.entry {
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 1rem 1.25rem 0.9rem;
+}
+.entry + .entry { margin-top: 1rem; }
+#ausbildung .entry { border-left-color: #8aa2c8; }
+.content h2 { margin-bottom: 1rem; }
+
+/* ================= Mobile Ansicht ================= */
 
 .facts { display: none; }
 .sticky-nav { display: none; }
@@ -496,17 +509,9 @@ ul.plain li + li { margin-top: 0.35rem; }
     overflow: hidden;
   }
 
-  /* Stationen als Karten */
-  .entry {
-    background: #f7f9fc;
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
-    border-radius: 6px;
-    padding: 0.85rem 0.9rem 0.75rem;
-  }
+  /* Karten auf dem Smartphone etwas kompakter */
+  .entry { padding: 0.85rem 0.9rem 0.75rem; }
   .entry + .entry { margin-top: 0.85rem; }
-  #ausbildung .entry { border-left-color: #8aa2c8; }
-  .content h2 { margin-bottom: 0.85rem; }
 
   /* Navigation in der mitlaufenden Leiste */
   .sticky-nav {
@@ -527,4 +532,10 @@ ul.plain li + li { margin-top: 0.35rem; }
   .sticky-nav a.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
   #view-timeline { scroll-margin-top: 100px; }
   [id] { scroll-margin-top: 100px; }
+}
+
+/* Beim Drucken der Website schlichte Einträge ohne Karten */
+@media print {
+  .entry { background: none; border: 0; border-radius: 0; padding: 0; }
+  .entry + .entry { margin-top: 0.9rem; }
 }
