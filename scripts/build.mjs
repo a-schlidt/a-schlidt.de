@@ -2,6 +2,7 @@
 import { readFile, writeFile, rm, mkdir, cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import puppeteer from 'puppeteer';
 import { renderResume, renderPrivacy, renderPdf, PDF_FILENAME } from '../src/template.mjs';
 
@@ -21,9 +22,25 @@ const built = new Date().toLocaleDateString('de-DE', {
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 
+// Cache-Busting: Verweise auf Dateien bekommen einen Versions-Parameter aus ihrem Inhalt.
+// So laden Browser nach einer Änderung sicher die neue Datei statt einer alten aus dem Cache.
+const hashOf = (data) => createHash('sha256').update(data).digest('hex').slice(0, 10);
+const versions = {
+  'style.css': hashOf(await readFile(join(root, 'src', 'style.css'))),
+  [PDF_FILENAME]: hashOf(JSON.stringify(resume) + built),
+};
+if (resume.basics.image) {
+  versions[resume.basics.image] = hashOf(await readFile(join(root, 'static', resume.basics.image)));
+}
+const withVersions = (html) =>
+  Object.entries(versions).reduce(
+    (out, [file, v]) => out.replaceAll(`="${file}"`, `="${file}?v=${v}"`),
+    html
+  );
+
 // Website
-await writeFile(join(dist, 'index.html'), renderResume(resume, built));
-await writeFile(join(dist, 'datenschutz.html'), renderPrivacy(resume, built));
+await writeFile(join(dist, 'index.html'), withVersions(renderResume(resume, built)));
+await writeFile(join(dist, 'datenschutz.html'), withVersions(renderPrivacy(resume, built)));
 await cp(join(root, 'src', 'style.css'), join(dist, 'style.css'));
 await cp(join(root, 'static'), dist, {
   recursive: true,
