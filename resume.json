@@ -239,10 +239,13 @@
     {
       "name": "Datenbanken",
       "keywords": [
+        "SQL",
         "Oracle",
         "MS SQL Server",
         "MySQL",
-        "PostgreSQL"
+        "PostgreSQL",
+        "Oracle SQL Developer",
+        "DbVisualizer"
       ]
     },
     {
