@@ -77,6 +77,28 @@ const page = ({ title, description, body, basics, built }) => `<!doctype html>
         document.documentElement.classList.toggle('scrolled', !e.isIntersecting && e.boundingClientRect.top < 0);
       }).observe(name);
     }
+    // Navigation in der mitlaufenden Leiste: aktiven Abschnitt markieren
+    const navLinks = [...document.querySelectorAll('.sticky-nav a')];
+    if (navLinks.length && 'IntersectionObserver' in window) {
+      const setActive = (id) => navLinks.forEach((a) => a.classList.toggle('active', a.hash === '#' + id));
+      const seen = new Map();
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+        const first = navLinks.map((a) => a.hash.slice(1)).find((id) => seen.get(id));
+        if (first) setActive(first);
+      }, { rootMargin: '-110px 0px -55% 0px' });
+      navLinks.forEach((a) => { const t = document.querySelector(a.hash); if (t) io.observe(t); });
+      // Liegt das Ziel in der gerade ausgeblendeten Ansicht, zur Zeitleiste springen
+      navLinks.forEach((a) => a.addEventListener('click', (ev) => {
+        const t = document.querySelector(a.hash);
+        if (t && !t.offsetParent) { ev.preventDefault(); document.getElementById('view-timeline').scrollIntoView(); }
+      }));
+    }
+    const pt = document.querySelector('.profile-text'), mb = document.querySelector('.more-btn');
+    if (pt && mb && matchMedia('(max-width: 760px)').matches) {
+      pt.classList.add('clamped'); mb.hidden = false;
+      mb.addEventListener('click', () => { const c = pt.classList.toggle('clamped'); mb.textContent = c ? 'Mehr lesen' : 'Weniger'; });
+    }
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
     addEventListener('beforeprint', () => {
       document.querySelectorAll('details.more').forEach((d) => (d.open = true));
@@ -96,7 +118,7 @@ export function renderResume(resume, built) {
 
   const sidebar = `
     <aside class="sidebar">
-      <section>
+      <section id="kontakt">
         <h2>Kontakt</h2>
         <ul class="plain">
           ${location ? `<li>${esc(location)}</li>` : ''}
@@ -104,13 +126,13 @@ export function renderResume(resume, built) {
           ${profiles}
         </ul>
       </section>
-      <section>
+      <section id="kenntnisse">
         <h2>Kenntnisse</h2>
         ${skills
           .map(
             (s) => `<div class="skill">
               <h3>${esc(s.name)}</h3>
-              <p>${(s.keywords || []).map(esc).join(', ')}</p>
+              <ul class="chips">${(s.keywords || []).map((k) => `<li>${esc(k)}</li>`).join('')}</ul>
             </div>`
           )
           .join('')}
@@ -213,7 +235,21 @@ export function renderResume(resume, built) {
       </div>
       <a class="sticky-pdf" href="${PDF_FILENAME}" download tabindex="-1">PDF</a>
     </div>
+    <nav class="sticky-nav">
+      <a href="#profil" tabindex="-1">Profil</a>
+      <a href="#erfahrung" tabindex="-1">Erfahrung</a>
+      <a href="#ausbildung" tabindex="-1">Ausbildung</a>
+      <a href="#kenntnisse" tabindex="-1">Kenntnisse</a>
+      <a href="#kontakt" tabindex="-1">Kontakt</a>
+    </nav>
   </div>`;
+
+  // Berufsjahre aus den Stationen als Softwareentwickler
+  const months = (a, b) => { const [y1, m1] = a.split('-').map(Number); const [y2, m2] = b.split('-').map(Number); return (y2 - y1) * 12 + (m2 - m1) + 1; };
+  const today = new Date().toISOString().slice(0, 7);
+  const years = Math.floor(work.filter((w) => /software/i.test(w.position)).reduce((n, w) => n + months(w.startDate, w.endDate || today), 0) / 12);
+  // Schlagworte für den Steckbrief: in resume.json unter _keySkills pflegbar
+  const topSkills = resume._keySkills || [];
 
   const body = `${stickyBar}
   <div class="layout">
@@ -225,22 +261,28 @@ export function renderResume(resume, built) {
       </div>
       ${basics.image ? `<img class="photo" src="${esc(basics.image)}" alt="Foto von ${esc(basics.name)}" width="152" height="204">` : ''}
     </header>
+    <section class="facts" aria-label="Kurzprofil">
+      <p class="facts-line">${esc(basics.location?.city || '')} · <a href="mailto:${esc(basics.email)}">${esc(basics.email)}</a></p>
+      <p class="facts-years"><strong>${years}+ Jahre</strong> Java-Entwicklung</p>
+      ${topSkills.length ? `<ul class="chips chips-light">${topSkills.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
+    </section>
     ${sidebar}
     <main class="content">
-      <section>
+      <section id="profil">
         <h2>Profil</h2>
-        <p>${esc(basics.summary)}</p>
+        <p class="profile-text">${esc(basics.summary)}</p>
+        <button type="button" class="more-btn" hidden>Mehr lesen</button>
       </section>
       <div class="view-switch" role="group" aria-label="Darstellung des Werdegangs" hidden>
         <button type="button" data-view="areas" aria-pressed="true">Bereiche</button>
         <button type="button" data-view="timeline" aria-pressed="false">Zeitleiste</button>
       </div>
       <div id="view-areas">
-        <section>
+        <section id="erfahrung">
           <h2>Berufserfahrung</h2>
           ${workHtml}
         </section>
-        <section>
+        <section id="ausbildung">
           <h2>Aus- und Weiterbildung</h2>
           ${educationHtml}
         </section>
