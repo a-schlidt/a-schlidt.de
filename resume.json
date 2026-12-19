@@ -92,25 +92,6 @@
       "summary": "Orientierung nach dem Bachelorabschluss, anschließend Kompetenztraining als Vorbereitung auf den Berufseinstieg. Nebenbei IT-Unterstützung im privaten Umfeld: Administration und Pflege von Rechnern, Hardware sowie Konfiguration von Smartphones."
     },
     {
-      "name": "Agentur CMS Merkens",
-      "position": "Praxisphase im Studium",
-      "startDate": "2012-05",
-      "endDate": "2012-08",
-      "highlights": [
-        "Umsetzung von Websitelayouts nach Vorlage",
-        "Grafikbearbeitung und Fehlerbehebung",
-        "Aufbau und Installation eines Servers"
-      ]
-    },
-    {
-      "name": "Netzwerk Lippe gGmbH",
-      "location": "Blomberg",
-      "position": "Maschinenbediener (Ferienjob)",
-      "startDate": "2011-07",
-      "endDate": "2011-08",
-      "summary": "Einsatz bei Phoenix Contact GmbH & Co. KG, Blomberg."
-    },
-    {
       "name": "Stiftung Eben-Ezer, Werkstatt für behinderte Menschen",
       "location": "Lemgo",
       "position": "Zivildienst als Betreuer",
@@ -170,7 +151,9 @@
       "endDate": "2013-03",
       "courses": [
         "Bachelorarbeit: Lösungen für ein elektronisches Shopsystem in Kleinunternehmen",
-        "Grundlagen in AutoCAD: 2D-Gebäudezeichnungen mit Bemaßung und Layerverwaltung"
+        "Grundlagen in AutoCAD: 2D-Gebäudezeichnungen mit Bemaßung und Layerverwaltung",
+        "Praxisphase bei der Agentur CMS Merkens (05/2012 – 08/2012): Umsetzung von Websitelayouts nach Vorlage, Grafikbearbeitung und Fehlerbehebung, Aufbau und Installation eines Servers",
+        "Ferienjob als Maschinenbediener (07/2011 – 08/2011) über die Netzwerk Lippe gGmbH, Einsatz bei Phoenix Contact GmbH & Co. KG, Blomberg"
       ]
     },
     {
