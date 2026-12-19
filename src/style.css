@@ -540,16 +540,7 @@ ul.plain li + li { margin-top: 0.35rem; }
 .project-link { margin: 0.5rem 0 0; font-size: 0.9rem; font-weight: 600; }
 .project-link a::after { content: " →"; }
 
-/* Auszeiten: zurückgenommen, gestrichelt */
-.entry-break {
-  background: transparent;
-  border-style: dashed;
-  border-color: #c9d0db;
-  border-left: 4px dashed #aab4c3;
-}
-.entry-break h3 { color: var(--muted); }
-.entry.entry-break h3 .icon { color: #8f9aab; }
-.entry-break p { color: var(--muted); }
+/* Auszeiten werden wie berufliche Stationen dargestellt, nur mit eigenem Symbol */
 .content h2 { margin-bottom: 1rem; }
 
 /* ---------- Symbole ---------- */
