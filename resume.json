@@ -103,6 +103,117 @@
       ]
     }
   ],
+  "projects": [
+    {
+      "name": "QA-System über Versicherungsbedingungen (RAG)",
+      "entity": "Weiterbildung, App Akademie",
+      "type": "application",
+      "startDate": "2026-12",
+      "endDate": "2026-12",
+      "description": "Abschlussprojekt Applied AI: Ein lokal laufendes Frage-Antwort-System über drei Versicherungsbedingungen. Jede Aussage wird mit Klausel und Seite belegt, Fragen ohne Antwort in den Dokumenten werden erkennbar verweigert. Die Dokumente verlassen den Rechner nicht.",
+      "highlights": [
+        "Strukturbasiertes Chunking entlang der Klauselnummern, mit Quelle, Seite und Klausel als Metadaten für exakte Zitate",
+        "Hybrides Retrieval aus Vektor- und BM25-Suche mit Reciprocal Rank Fusion und Cross-Encoder-Reranking: MRR von 0,82 auf 0,93, Recall@5 92 %",
+        "Generierung mit lokalem Sprachmodell über Ollama, nachgelagerte Prüfung im Code: Antworten ohne gültigen Beleg werden durch die Verweigerung ersetzt",
+        "Inkrementelle Indexpflege über Datei- und Chunk-Hashes: eine geänderte Klausel in 2,6 s statt 166 s für den Neuaufbau",
+        "Messbare Auswertung an 15 Fragen mit Soll-Fundstellen, Modellvergleich und ehrlich dokumentierten Grenzen"
+      ],
+      "keywords": [
+        "Python",
+        "RAG",
+        "ChromaDB",
+        "BM25",
+        "Cross-Encoder",
+        "sentence-transformers",
+        "Ollama",
+        "pytest"
+      ]
+    },
+    {
+      "name": "Eindeutige Felder für TinyDB",
+      "entity": "Weiterbildung, App Akademie",
+      "type": "application",
+      "startDate": "2026-11",
+      "endDate": "2026-11",
+      "description": "Neues Feature für die Open-Source-Dokumentendatenbank TinyDB: Tabellen können eindeutige Felder deklarieren. Schreiboperationen mit doppelten Werten werden abgelehnt, ohne die Tabelle zu verändern.",
+      "highlights": [
+        "Spezifikationsgetriebene Entwicklung: jede Anforderung aus der Spezifikation ist durch einen Test belegt",
+        "Eigene Claude-Code-Skills und ein Review-Agent prüfen Spezifikation, Tests, Typen und Codestil",
+        "Rund 700 Zeilen Tests für Memory- und JSON-Speicher, dazu Dokumentation und Changelog"
+      ],
+      "keywords": [
+        "Python",
+        "pytest",
+        "mypy",
+        "Claude Code",
+        "Agentic Engineering",
+        "Spec-Driven Development"
+      ],
+      "url": "https://github.com/a-schlidt/tinydb/tree/feature/unique-constraint"
+    },
+    {
+      "name": "Fine-Tuning gegen RAG: der gemessene Vergleich",
+      "entity": "Weiterbildung, App Akademie",
+      "type": "application",
+      "startDate": "2026-12",
+      "endDate": "2026-12",
+      "description": "Datenbasierte Entscheidung zwischen einem QLoRA-Adapter und einem RAG-Aufbau auf demselben Basismodell (Qwen2.5-1.5B, 4-bit) für einen internen Auskunftsassistenten, gemessen an Qualität, allgemeinen Fähigkeiten, Latenz und Kosten.",
+      "highlights": [
+        "Bewertungsrubrik vor der Messung festgelegt und getestet: Fakten, Grounding (Erfindungen), Stil",
+        "Ergebnis: RAG 65 % korrekte Antworten, Adapter 0 %; Pflichtaussagen 81 % gegenüber 14 %",
+        "Kontrollbatterie gegen Catastrophic Forgetting sowie Latenz- und Kostenmessung je Anfrage",
+        "Gewichtete Empfehlung mit Sensitivitätsanalyse und Bedingungen, unter denen die Entscheidung kippen würde"
+      ],
+      "keywords": [
+        "Python",
+        "PyTorch",
+        "Transformers",
+        "QLoRA",
+        "PEFT",
+        "bitsandbytes",
+        "FAISS",
+        "Evaluation"
+      ]
+    },
+    {
+      "name": "Persönliche CV-Website",
+      "entity": "Eigenes Projekt",
+      "type": "website",
+      "startDate": "2026-12",
+      "description": "Lebenslauf als einzige Datenquelle im JSON-Resume-Format, daraus automatisch eine responsive Website und ein ATS-taugliches PDF. Bewusst ohne externe Dienste, Tracking und Cookies.",
+      "highlights": [
+        "Build mit Node.js, PDF-Erzeugung per Puppeteer mit automatischer Prüfung der Textauslesbarkeit",
+        "Automatisches Deployment per GitHub Actions und rsync über SSH, zusätzlich monatliche Aktualisierung",
+        "Responsives Layout mit umschaltbarer Zeitleiste, mitlaufender Navigation und Cache-Busting",
+        "KI-gestützt entwickelt"
+      ],
+      "keywords": [
+        "Node.js",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Puppeteer",
+        "GitHub Actions",
+        "JSON Resume"
+      ],
+      "url": "https://github.com/a-schlidt/a-schlidt.de"
+    },
+    {
+      "name": "Open-Source-Beitrag zu CosmoEdge",
+      "entity": "Weiterbildung, App Akademie",
+      "type": "contribution",
+      "startDate": "2026-09",
+      "endDate": "2026-10",
+      "description": "Ergänzung der Pull-Request-Vorlage des C++-Edge-AI-Projekts CosmoEdge um Beispiele für Prüfschritte je Art der Änderung. Der Pull Request #203 wurde vom Projekt angenommen und übernommen.",
+      "keywords": [
+        "Open Source",
+        "GitHub",
+        "Pull Request",
+        "Dokumentation"
+      ],
+      "url": "https://github.com/cosmo-wander-ai/cosmo-edge/pull/203"
+    }
+  ],
   "volunteer": [
     {
       "organization": "Gemeinde Immanuel",

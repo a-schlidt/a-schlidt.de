@@ -27,6 +27,8 @@ Alle Inhalte stehen in `resume.json`. Die Standardbereiche folgen dem [JSON-Resu
 
 Bei `work` und `volunteer` erscheinen die `highlights` als Tätigkeiten, bei `education` die `courses` als Inhalte. Datumsangaben im Format `JJJJ-MM`; ohne `endDate` wird „heute“ angezeigt. Das Foto liegt unter `static/` und wird über `basics.image` eingebunden.
 
+**Projekte** stehen im offiziellen Bereich `projects` (`name`, `entity`, `startDate`, `endDate`, `description`, `highlights`, `keywords`, `url`). Sie erscheinen nur auf der Website als eigene Rubrik nach der Berufserfahrung, nicht im PDF. Links auf einen Pull Request (`/pull/<Nummer>`) werden als „Pull Request auf GitHub ansehen“ beschriftet, andere als „Code auf GitHub ansehen“.
+
 ### Eigene Felder
 
 Felder mit Unterstrich gehören nicht zum Schema. Die Prüfung mit `npm run validate` lässt sie zu, fremde Themes ignorieren sie. Sie werden nur von dieser Vorlage ausgewertet.

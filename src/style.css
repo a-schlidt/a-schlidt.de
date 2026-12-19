@@ -332,6 +332,9 @@ ul.plain li + li { margin-top: 0.35rem; }
 
 @media (max-width: 1000px) and (min-width: 761px) {
   .sticky-text span { display: none; }
+  .sticky-text strong { white-space: nowrap; }
+  .sticky-nav { gap: 0.9rem; }
+  .sticky-nav a { font-size: 0.85rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -507,6 +510,12 @@ ul.plain li + li { margin-top: 0.35rem; }
 }
 .entry + .entry { margin-top: 1rem; }
 #ausbildung .entry { border-left-color: #8aa2c8; }
+#projekte .entry { border-left-color: #3f7d74; }
+#projekte .entry h3 .icon { color: #3f7d74; }
+.entry .chips { padding-left: 0; margin: 0.5rem 0 0.25rem; }
+.entry .chips li + li { margin-top: 0; }
+.project-link { margin: 0.5rem 0 0; font-size: 0.9rem; font-weight: 600; }
+.project-link a::after { content: " →"; }
 
 /* Auszeiten: zurückgenommen, gestrichelt */
 .entry-break {

@@ -25,6 +25,7 @@ const ICON_PATHS = {
   edu: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/>',
   vol: '<path d="M12 20s-7-4.3-9-8.4C1.6 8.4 3.6 5 7 5c2 0 3.3 1.2 5 3 1.7-1.8 3-3 5-3 3.4 0 5.4 3.4 4 6.6C19 15.7 12 20 12 20z"/>',
   break: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6"/><path d="M14 9v6"/>',
+  project: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/>',
 };
 const icon = (key) =>
   ICON_PATHS[key]
@@ -215,6 +216,24 @@ export function renderResume(resume, built) {
     )
     .join('');
 
+  // Projekte (offizieller Bereich "projects" im JSON-Resume-Schema), nur auf der Website
+  const projects = resume.projects || [];
+  const projectsHtml = projects
+    .map(
+      (pr, i) => `<article class="entry entry-project" id="project-${i}">
+        <div class="entry-head">
+          <h3>${icon('project')}<span>${esc(pr.name)}</span></h3>
+          <span class="period">${pr.endDate && pr.endDate === pr.startDate ? formatDate(pr.startDate) : period(pr.startDate, pr.endDate)}</span>
+        </div>
+        ${pr.entity ? `<p class="org">${esc(pr.entity)}</p>` : ''}
+        ${pr.description ? `<p>${esc(pr.description)}</p>` : ''}
+        ${(pr.keywords || []).length ? `<ul class="chips chips-light">${pr.keywords.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
+        ${collapsible(pr.highlights, 'Details')}
+        ${pr.url ? `<p class="project-link"><a href="${esc(pr.url)}" rel="noopener">${/\/pull\/\d+/.test(pr.url) ? 'Pull Request auf GitHub ansehen' : 'Code auf GitHub ansehen'}</a></p>` : ''}
+      </article>`
+    )
+    .join('');
+
   const educationHtml = education
     .map(
       (e, i) => `<article class="entry" id="edu-${i}">
@@ -282,6 +301,7 @@ export function renderResume(resume, built) {
       <nav class="sticky-nav">
         <a href="#profil" tabindex="-1">Profil</a>
         <a href="#erfahrung" tabindex="-1">Erfahrung</a>
+        <a href="#projekte" tabindex="-1">Projekte</a>
         <a href="#ausbildung" tabindex="-1">Ausbildung</a>
         <a href="#kontakt" tabindex="-1">Kontakt</a>
         <a href="#kenntnisse" tabindex="-1">Kenntnisse</a>
@@ -333,6 +353,10 @@ export function renderResume(resume, built) {
           <h2>Berufserfahrung</h2>
           ${workHtml}
         </section>
+        ${projects.length ? `<section id="projekte">
+          <h2>Projekte</h2>
+          ${projectsHtml}
+        </section>` : ''}
         <section id="ausbildung">
           <h2>Aus- und Weiterbildung</h2>
           ${educationHtml}
