@@ -60,6 +60,7 @@ Felder mit Unterstrich gehören nicht zum Schema. Die Prüfung mit `npm run vali
 - **Tätigkeiten** sind eingeklappt, **Ausbildungsinhalte** am PC offen und auf dem Smartphone eingeklappt.
 - **Smartphone:** Steckbrief unter dem Kopf, Profiltext gekürzt mit „Mehr lesen“.
 - Beim Drucken über den Browser wird alles aufgeklappt und ohne Navigation ausgegeben.
+- **Schrift wie im PDF:** Liberation Sans. Der Browser nimmt zuerst eine installierte Liberation Sans oder die maßgleiche Arial; nur wenn beides fehlt (z. B. Android), lädt er die Dateien aus `static/fonts/` (WOFF2, unverändert konvertiert, SIL Open Font License 1.1, siehe `OFL.txt`).
 
 ## PDF
 

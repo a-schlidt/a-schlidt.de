@@ -1,5 +1,28 @@
 /* Schlichtes Grundlayout: Seitenleiste links, Inhalt rechts.
-   Nur Systemschriften, keine externen Ressourcen. */
+   Keine externen Ressourcen: Schriften kommen vom Gerät oder vom eigenen Webspace. */
+
+/* Schrift wie im PDF: zuerst installierte Schriften (Liberation Sans, sonst die
+   maßgleiche Arial), nur wenn keine vorhanden ist, die Datei vom eigenen Webspace.
+   Liberation Sans 2.1.5, SIL Open Font License 1.1, siehe fonts/OFL.txt */
+@font-face {
+  font-family: "CV Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Liberation Sans"), local("LiberationSans"),
+       local("Arial"), local("ArialMT"),
+       url("fonts/LiberationSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CV Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Liberation Sans Bold"), local("LiberationSans-Bold"),
+       local("Arial Bold"), local("Arial-BoldMT"),
+       url("fonts/LiberationSans-Bold.woff2") format("woff2");
+}
 
 :root {
   --accent: #2f5597;
@@ -14,7 +37,7 @@
   --card: #ffffff;
   --notice-bg: #fff4d6;
   --notice-text: #6b5200;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "CV Sans", Arial, "Liberation Sans", Helvetica, sans-serif;
 }
 
 * { box-sizing: border-box; }
