@@ -36,6 +36,9 @@ const icon = (key) =>
 // (offiziell empfohlen: work-Eintrag als "Career Break"; type ist eine erlaubte Erweiterung)
 const isBreak = (w) => w.type === 'break';
 
+// Überschrift für den Bereich volunteer (Ehrenamt und Zivildienst, "type": "civilService")
+const ENGAGEMENT_TITLE = 'Gesellschaftliches Engagement';
+
 // Titel einer Ausbildung, bei laufenden Einträgen mit voraussichtlichem Abschluss
 const eduTitle = (e) =>
   e._expectedEndDate && !e.endDate
@@ -270,7 +273,11 @@ export function renderResume(resume, built) {
         : { type: 'Beruf', key: 'work', title: w.position, org: [w.name, w.location].filter(Boolean).join(', '), start: w.startDate, end: w.endDate }
     ),
     ...education.map((e) => ({ type: 'Ausbildung', key: 'edu', title: eduTitle(e), org: [e.area, e.institution].filter(Boolean).join(' · '), start: e.startDate, end: e.endDate })),
-    ...volunteer.map((v) => ({ type: 'Ehrenamt', key: 'vol', title: v.position, org: v.organization, start: v.startDate, end: v.endDate, parallel: true })),
+    ...volunteer.map((v) =>
+      v.type === 'civilService'
+        ? { type: 'Zivildienst', key: 'vol', title: v.position, org: v.organization, start: v.startDate, end: v.endDate }
+        : { type: 'Ehrenamt', key: 'vol', title: v.position, org: v.organization, start: v.startDate, end: v.endDate, parallel: true }
+    ),
   ].sort((a, b) => b.start.localeCompare(a.start));
 
   const timelineHtml = `<ol class="timeline">
@@ -361,8 +368,8 @@ export function renderResume(resume, built) {
           <h2>Aus- und Weiterbildung</h2>
           ${educationHtml}
         </section>
-        ${volunteer.length ? `<section>
-          <h2>Ehrenamt</h2>
+        ${volunteer.length ? `<section id="engagement">
+          <h2>${ENGAGEMENT_TITLE}</h2>
           ${volunteerHtml}
         </section>` : ''}
       </div>
@@ -508,8 +515,8 @@ export function renderPdf(resume, built, photoDataUri = '') {
     )
     .join('')}
 
-  ${volunteer.length ? `<div class="block"><h2>Ehrenamt</h2>
-  ${volunteer.map((v) => entry(v.position, period(v.startDate, v.endDate), esc(v.organization), v.summary, v.highlights)).join('')}</div>` : ''}
+  ${volunteer.length ? `<h2>${ENGAGEMENT_TITLE}</h2>
+  ${volunteer.map((v) => entry(v.position, period(v.startDate, v.endDate), esc(v.organization), v.summary, v.highlights)).join('')}` : ''}
 
   <h2>Kenntnisse</h2>
   <div class="skills">

@@ -44,6 +44,8 @@ Felder mit Unterstrich gehören nicht zum Schema. Die Prüfung mit `npm run vali
 
 **Auszeiten:** stehen als normale Einträge in `work`, mit `position` (z. B. „Berufliche Auszeit“), `startDate`, `endDate`, `summary` und dem eigenen Feld `"type": "break"`. So empfiehlt es auch die JSON-Resume-Dokumentation (Auszeit als work-Eintrag). Diese Vorlage stellt sie wie berufliche Stationen dar, nur mit Pausensymbol statt Koffer; fremde Themes zeigen sie ebenfalls als normale Station. Für die Berufsjahre zählen sie nicht.
 
+**Zivildienst:** steht im Bereich `volunteer` mit dem eigenen Feld `"type": "civilService"`. Website und PDF zeigen Ehrenamt und Zivildienst gemeinsam unter „Gesellschaftliches Engagement“; in der Zeitleiste erscheint der Zivildienst als eigene Station, das Ehrenamt als parallele Spur.
+
 **Aktuell-Zeile:** Ein Eintrag in `education` oder `work` ohne `endDate` (Auszeiten ausgenommen) erscheint im Kopf als „Aktuell: …“ mit Link zur Karte. Ist der Eintrag abgeschlossen: `endDate` setzen und `_expectedEndDate` löschen. Danach zeigt der Kopf automatisch die Verfügbarkeit aus `basics._availableFrom`.
 
 **Zertifikat bestanden:** Eintrag aus `_certificatesInProgress` nach `certificates` verschieben und möglichst `date` (`JJJJ-MM`) und `url` (Nachweis) ergänzen.
