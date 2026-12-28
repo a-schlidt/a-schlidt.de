@@ -225,7 +225,12 @@
       "highlights": [
         "Betreuung und Pflege",
         "Sprecher der Zivildienstleistenden"
-      ]
+      ],
+      "custom": {
+        "cv": {
+          "kind": "civil-service"
+        }
+      }
     }
   ],
   "education": [
@@ -245,7 +250,8 @@
       "_currentLabel": "Weiterbildung KI-gestützte Softwareentwicklung"
     },
     {
-      "institution": "Mettenmeier GmbH / FGE Trainingscenter, Paderborn",
+      "institution": "Mettenmeier GmbH / FGE Trainingscenter",
+      "location": "Paderborn",
       "area": "Kompetenztraining für Fachkräfte und Akademiker",
       "studyType": "Weiterbildung",
       "startDate": "2014-02",
@@ -256,7 +262,8 @@
       ]
     },
     {
-      "institution": "Hochschule Ostwestfalen-Lippe, Standort Höxter",
+      "institution": "Hochschule Ostwestfalen-Lippe",
+      "location": "Höxter",
       "area": "Angewandte Informatik – Fachrichtung Betriebliche IT-Systeme",
       "studyType": "Bachelor of Science",
       "startDate": "2009-09",
@@ -269,7 +276,8 @@
       ]
     },
     {
-      "institution": "Dietrich-Bonhoeffer-Berufskolleg, Detmold",
+      "institution": "Dietrich-Bonhoeffer-Berufskolleg",
+      "location": "Detmold",
       "area": "Kaufmann für Bürokommunikation",
       "studyType": "Berufsausbildung",
       "startDate": "2006-08",

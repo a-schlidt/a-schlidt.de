@@ -42,9 +42,11 @@ Felder mit Unterstrich gehören nicht zum Schema. Die Prüfung mit `npm run vali
 | `_additional` | Weitere Angaben mit `label` und `value`, z. B. Führerschein | Seitenleiste und PDF |
 | `_certificatesInProgress` | Zertifikate in Vorbereitung, gleicher Aufbau wie `certificates` | Nirgends, nur als Merkposten |
 
-**Auszeiten:** stehen als normale Einträge in `work`, mit `position` (z. B. „Berufliche Auszeit“), `startDate`, `endDate`, `summary` und dem eigenen Feld `"type": "break"`. So empfiehlt es auch die JSON-Resume-Dokumentation (Auszeit als work-Eintrag). Diese Vorlage stellt sie wie berufliche Stationen dar, nur mit Pausensymbol statt Koffer; fremde Themes zeigen sie ebenfalls als normale Station. Für die Berufsjahre zählen sie nicht.
+**Auszeiten:** stehen als normale Einträge in `work`, mit `position` (z. B. „Berufliche Auszeit“), `startDate`, `endDate`, `summary` und `"type": "career-break"`, wie es das JSON-Resume-Schema empfiehlt (ohne `name`). Diese Vorlage stellt sie wie berufliche Stationen dar, nur mit Pausensymbol statt Koffer; fremde Themes zeigen sie ebenfalls als normale Station. Für die Berufsjahre zählen sie nicht.
 
-**Zivildienst:** steht im Bereich `volunteer` mit dem eigenen Feld `"type": "civilService"`. Website und PDF zeigen Ehrenamt und Zivildienst gemeinsam unter „Gesellschaftliches Engagement“; in der Zeitleiste erscheint der Zivildienst als eigene Station, das Ehrenamt als parallele Spur.
+**Zivildienst:** steht im Bereich `volunteer` und ist über das offizielle Erweiterungsfeld gekennzeichnet: `"custom": { "cv": { "kind": "civil-service" } }`. Website und PDF zeigen Ehrenamt und Zivildienst gemeinsam unter „Gesellschaftliches Engagement“; in der Zeitleiste erscheint der Zivildienst als eigene Station, das Ehrenamt als parallele Spur.
+
+**Orte:** stehen in `location` (bei `work`, `volunteer` und `education`, als Text wie „Paderborn“) und werden hinter Arbeitgeber, Organisation bzw. Einrichtung angezeigt.
 
 **Aktuell-Zeile:** Ein Eintrag in `education` oder `work` ohne `endDate` (Auszeiten ausgenommen) erscheint im Kopf als „Aktuell: …“ mit Link zur Karte. Ist der Eintrag abgeschlossen: `endDate` setzen und `_expectedEndDate` löschen. Danach zeigt der Kopf automatisch die Verfügbarkeit aus `basics._availableFrom`.
 

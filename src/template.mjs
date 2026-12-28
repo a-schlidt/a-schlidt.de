@@ -34,9 +34,16 @@ const icon = (key) =>
 
 // Auszeiten stehen als normale work-Einträge mit dem eigenen Feld "type": "break"
 // (offiziell empfohlen: work-Eintrag als "Career Break"; type ist eine erlaubte Erweiterung)
-const isBreak = (w) => w.type === 'break';
+const isBreak = (w) => w.type === 'career-break' || w.type === 'break';
 
-// Überschrift für den Bereich volunteer (Ehrenamt und Zivildienst, "type": "civilService")
+// Zivildienst im Bereich volunteer: Kennzeichnung im offiziellen Erweiterungsfeld custom
+const isCivilService = (v) => v.custom?.cv?.kind === 'civil-service' || v.type === 'civilService';
+
+// Ort: im Schema als Text oder als Objekt mit city/region erlaubt
+const loc = (x) => (!x ? '' : typeof x === 'string' ? x : [x.city, x.region].filter(Boolean).join(', '));
+const withLoc = (name, location) => [name, loc(location)].filter(Boolean).join(', ');
+
+// Überschrift für den Bereich volunteer (Ehrenamt und Zivildienst)
 const ENGAGEMENT_TITLE = 'Gesellschaftliches Engagement';
 
 // Titel einer Ausbildung, bei laufenden Einträgen mit voraussichtlichem Abschluss
@@ -51,7 +58,7 @@ const currentStatus = (resume) => {
   const running = [
     ...(resume.education || []).map((e, i) => ({ e, id: `edu-${i}`, label: e._currentLabel || [e.studyType, e.area].filter(Boolean).join(' '), until: e._expectedEndDate })),
     ...(resume.work || []).map((w, i) => ({ e: w, id: `work-${i}`, label: w._currentLabel || [w.position, w.name].filter(Boolean).join(' bei '), until: w._expectedEndDate })),
-  ].filter((x) => !x.e.endDate && x.e.type !== 'break');
+  ].filter((x) => !x.e.endDate && !isBreak(x.e));
   if (running.length) {
     const r = running[0];
     return `<p class="facts-current"><strong>Aktuell:</strong> <a href="#${r.id}">${esc(r.label)}</a>${r.until ? ` (bis ${formatDate(r.until)})` : ''}</p>`;
@@ -212,7 +219,7 @@ export function renderResume(resume, built) {
           <h3>${icon(isBreak(w) ? 'break' : 'work')}<span>${esc(w.position)}</span></h3>
           <span class="period">${period(w.startDate, w.endDate)}</span>
         </div>
-        ${w.name ? `<p class="org">${esc(w.name)}${w.location ? `, ${esc(w.location)}` : ''}</p>` : ''}
+        ${w.name ? `<p class="org">${esc(withLoc(w.name, w.location))}</p>` : ''}
         ${w.summary ? `<p>${esc(w.summary)}</p>` : ''}
         ${collapsible(w.highlights)}
       </article>`
@@ -245,7 +252,7 @@ export function renderResume(resume, built) {
           <span class="period">${period(e.startDate, e.endDate)}</span>
         </div>
         <p class="org">${esc(e.area)}</p>
-        <p class="muted">${esc(e.institution)}</p>
+        <p class="muted">${esc(withLoc(e.institution, e.location))}</p>
         ${collapsible(e.courses, 'Inhalte', true)}
       </article>`
     )
@@ -258,7 +265,7 @@ export function renderResume(resume, built) {
           <h3>${icon('vol')}<span>${esc(v.position)}</span></h3>
           <span class="period">${period(v.startDate, v.endDate)}</span>
         </div>
-        <p class="org">${esc(v.organization)}</p>
+        <p class="org">${esc(withLoc(v.organization, v.location))}</p>
         ${v.summary ? `<p>${esc(v.summary)}</p>` : ''}
         ${collapsible(v.highlights)}
       </article>`
@@ -270,13 +277,13 @@ export function renderResume(resume, built) {
     ...work.map((w) =>
       isBreak(w)
         ? { type: 'Auszeit', key: 'break', title: w.position, org: w.summary, start: w.startDate, end: w.endDate }
-        : { type: 'Beruf', key: 'work', title: w.position, org: [w.name, w.location].filter(Boolean).join(', '), start: w.startDate, end: w.endDate }
+        : { type: 'Beruf', key: 'work', title: w.position, org: withLoc(w.name, w.location), start: w.startDate, end: w.endDate }
     ),
-    ...education.map((e) => ({ type: 'Ausbildung', key: 'edu', title: eduTitle(e), org: [e.area, e.institution].filter(Boolean).join(' · '), start: e.startDate, end: e.endDate })),
+    ...education.map((e) => ({ type: 'Ausbildung', key: 'edu', title: eduTitle(e), org: [e.area, withLoc(e.institution, e.location)].filter(Boolean).join(' · '), start: e.startDate, end: e.endDate })),
     ...volunteer.map((v) =>
-      v.type === 'civilService'
-        ? { type: 'Zivildienst', key: 'vol', title: v.position, org: v.organization, start: v.startDate, end: v.endDate }
-        : { type: 'Ehrenamt', key: 'vol', title: v.position, org: v.organization, start: v.startDate, end: v.endDate, parallel: true }
+      isCivilService(v)
+        ? { type: 'Zivildienst', key: 'vol', title: v.position, org: withLoc(v.organization, v.location), start: v.startDate, end: v.endDate }
+        : { type: 'Ehrenamt', key: 'vol', title: v.position, org: withLoc(v.organization, v.location), start: v.startDate, end: v.endDate, parallel: true }
     ),
   ].sort((a, b) => b.start.localeCompare(a.start));
 
@@ -504,19 +511,19 @@ export function renderPdf(resume, built, photoDataUri = '') {
   <h2>Berufserfahrung</h2>
   ${work
     .map((w) =>
-      entry(w.position, period(w.startDate, w.endDate), w.name ? `${esc(w.name)}${w.location ? `, ${esc(w.location)}` : ''}` : '', w.summary, w.highlights)
+      entry(w.position, period(w.startDate, w.endDate), w.name ? esc(withLoc(w.name, w.location)) : '', w.summary, w.highlights)
     )
     .join('')}
 
   <h2>Ausbildung und Weiterbildung</h2>
   ${education
     .map((e) =>
-      entry(eduTitle(e), period(e.startDate, e.endDate), `${esc(e.area)}<br>${esc(e.institution)}`, null, e.courses)
+      entry(eduTitle(e), period(e.startDate, e.endDate), `${esc(e.area)}<br>${esc(withLoc(e.institution, e.location))}`, null, e.courses)
     )
     .join('')}
 
   ${volunteer.length ? `<h2>${ENGAGEMENT_TITLE}</h2>
-  ${volunteer.map((v) => entry(v.position, period(v.startDate, v.endDate), esc(v.organization), v.summary, v.highlights)).join('')}` : ''}
+  ${volunteer.map((v) => entry(v.position, period(v.startDate, v.endDate), esc(withLoc(v.organization, v.location)), v.summary, v.highlights)).join('')}` : ''}
 
   <h2>Kenntnisse</h2>
   <div class="skills">
