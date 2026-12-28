@@ -18,6 +18,10 @@ jobs:
   build-deploy:
     runs-on: ubuntu-latest
     env:
+      # Deployment per FTPS (bevorzugt, wenn eingerichtet) oder per SSH/rsync
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_REMOTE_DIR: ${{ vars.FTP_REMOTE_DIR }}
       SSH_HOST: ${{ secrets.SSH_HOST }}
       SSH_USER: ${{ secrets.SSH_USER }}
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
@@ -57,8 +61,36 @@ jobs:
           path: dist/
           retention-days: 7
 
-      - name: Auf den Webspace hochladen
-        if: env.SSH_HOST != '' && env.SSH_USER != '' && env.DEPLOY_PATH != ''
+      - name: Auf den Webspace hochladen (FTPS)
+        if: env.FTP_HOST != '' && env.FTP_USER != '' && env.FTP_REMOTE_DIR != ''
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null
+          # Verbindung nur verschlüsselt (FTPS) und mit gültigem Zertifikat
+          LFTP_SETUP="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set net:max-retries 2; set net:timeout 20"
+          export LFTP_PASSWORD="$FTP_PASSWORD"
+
+          # Sicherheitsprüfung vor dem Löschen: Liegen im Zielordner Unterordner, die nicht
+          # zur Website gehören (z. B. andere Domains oder logs), wird abgebrochen.
+          remote_dirs=$(lftp --env-password -u "$FTP_USER" -e "$LFTP_SETUP; cls -1 --classify \"$FTP_REMOTE_DIR\"; bye" "$FTP_HOST" \
+            | grep '/$' | sed 's#/$##; s#.*/##' | sort -u)
+          local_dirs=$(find dist -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -u)
+          foreign=$(comm -23 <(echo "$remote_dirs" | sed '/^$/d') <(echo "$local_dirs"))
+          if [ -n "$foreign" ]; then
+            echo "::error::Im Zielordner liegen fremde Unterordner, Deployment abgebrochen: $(echo $foreign)"
+            echo "Bitte FTP_REMOTE_DIR bzw. das Verzeichnis des FTP-Benutzers prüfen."
+            exit 1
+          fi
+
+          # Hochladen; .htaccess und .htpasswd auf dem Server bleiben unangetastet
+          lftp --env-password -u "$FTP_USER" -e "$LFTP_SETUP; \
+            mirror --reverse --delete --verbose --parallel=4 \
+              --exclude-glob .htaccess --exclude-glob .htpasswd \
+              dist/ \"$FTP_REMOTE_DIR\"; bye" "$FTP_HOST"
+
+      - name: Auf den Webspace hochladen (SSH)
+        if: (env.FTP_HOST == '' || env.FTP_USER == '' || env.FTP_REMOTE_DIR == '') && env.SSH_HOST != '' && env.SSH_USER != '' && env.DEPLOY_PATH != ''
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
@@ -74,5 +106,5 @@ jobs:
             dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
 
       - name: Hinweis bei fehlender Konfiguration
-        if: env.SSH_HOST == '' || env.SSH_USER == '' || env.DEPLOY_PATH == ''
-        run: echo "::notice::Deployment übersprungen, weil Secrets oder DEPLOY_PATH noch nicht eingerichtet sind."
+        if: (env.FTP_HOST == '' || env.FTP_USER == '' || env.FTP_REMOTE_DIR == '') && (env.SSH_HOST == '' || env.SSH_USER == '' || env.DEPLOY_PATH == '')
+        run: echo "::notice::Deployment übersprungen, weil weder FTPS noch SSH vollständig eingerichtet sind."

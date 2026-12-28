@@ -86,6 +86,17 @@ Danach `dist/index.html` direkt im Browser öffnen. Kleine Änderungen an `resum
 
 Die GitHub Action `.github/workflows/deploy.yml` läuft bei jedem Push auf `main`, am 1. jedes Monats und manuell über „Run workflow“. Sie prüft `resume.json`, baut Website und PDF, kontrolliert den PDF-Text und lädt `dist/` per rsync auf den Webspace. `.htaccess` und `.htpasswd` auf dem Server bleiben dabei unangetastet.
 
+**Hochladen per FTPS (bevorzugt):** Sind die FTP-Einstellungen vorhanden, lädt die Action per verschlüsseltem FTP (lftp, `mirror --reverse --delete`) hoch. Vorher prüft sie, ob im Zielordner fremde Unterordner liegen, und bricht dann ab, damit nie versehentlich andere Inhalte gelöscht werden. Der FTP-Benutzer sollte nur auf das Verzeichnis der Website zugreifen dürfen.
+
+| Typ | Name | Inhalt |
+| --- | --- | --- |
+| Secret | `FTP_HOST` | FTP-Server, z. B. `w011f458.kasserver.com` |
+| Secret | `FTP_USER` | Eigener FTP-Benutzer für das Deployment |
+| Secret | `FTP_PASSWORD` | Passwort dieses Benutzers |
+| Variable | `FTP_REMOTE_DIR` | Zielordner aus Sicht des FTP-Benutzers, meist `/` |
+
+**Hochladen per SSH (Alternative):** wird nur verwendet, wenn FTPS nicht eingerichtet ist.
+
 Benötigte Einstellungen unter *Settings → Secrets and variables → Actions*:
 
 | Typ | Name | Inhalt |
