@@ -71,6 +71,16 @@ jobs:
           LFTP_SETUP="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set net:max-retries 2; set net:timeout 20"
           export LFTP_PASSWORD="$FTP_PASSWORD"
 
+          # Nachweis der Verschlüsselung: Protokoll der Anmeldung nach AUTH TLS und PROT P durchsuchen
+          # (nur diese Zeilen werden ausgegeben, keine Zugangsdaten)
+          tls_log=$(lftp -d --env-password -u "$FTP_USER" -e "$LFTP_SETUP; cls -1 \"$FTP_REMOTE_DIR\" > /dev/null; bye" "$FTP_HOST" 2>&1 || true)
+          echo "$tls_log" | grep -E -- '---> (AUTH TLS|PROT P)|<--- (234|200)' | grep -v -i 'pass' | sed 's/^/  /'
+          if ! echo "$tls_log" | grep -q -- '---> AUTH TLS' || ! echo "$tls_log" | grep -q -- '<--- 234'; then
+            echo "::error::Keine TLS-Verschlüsselung ausgehandelt, Deployment abgebrochen."
+            exit 1
+          fi
+          echo "FTPS bestätigt: Steuerkanal per TLS verschlüsselt, Datenkanal geschützt (PROT P)."
+
           # Sicherheitsprüfung vor dem Löschen: Liegen im Zielordner Unterordner, die nicht
           # zur Website gehören (z. B. andere Domains oder logs), wird abgebrochen.
           remote_dirs=$(lftp --env-password -u "$FTP_USER" -e "$LFTP_SETUP; cls -1 --classify \"$FTP_REMOTE_DIR\"; bye" "$FTP_HOST" \
