@@ -34,7 +34,7 @@
   "work": [
     {
       "position": "Berufliche Auszeit",
-      "type": "break",
+      "type": "career-break",
       "startDate": "2026-01",
       "endDate": "2026-08",
       "summary": "Bewusste berufliche Auszeit zur Neuausrichtung: Zeit für Familie und Reflexion sowie Abschluss privater Projekte. Im Anschluss gezielte Weiterbildung in KI-gestützter Softwareentwicklung."
@@ -86,7 +86,7 @@
     },
     {
       "position": "Berufseinstiegsphase",
-      "type": "break",
+      "type": "career-break",
       "startDate": "2013-03",
       "endDate": "2014-01",
       "summary": "Orientierung nach dem Bachelorabschluss, anschließend Kompetenztraining als Vorbereitung auf den Berufseinstieg. Nebenbei IT-Unterstützung im privaten Umfeld: Administration und Pflege von Rechnern, Hardware sowie Konfiguration von Smartphones."
@@ -206,19 +206,20 @@
   "volunteer": [
     {
       "organization": "Gemeinde Immanuel",
-      "position": "Medientechnik im Gottesdienst (Beamerdienst)",
+      "position": "Präsentationstechniker",
+      "location": "Detmold",
       "startDate": "2016-09",
-      "summary": "Ehrenamtliche Begleitung des Gottesdienstes mit Medien in Detmold.",
+      "summary": "Ehrenamtliche Begleitung des Gottesdienstes mit Medien",
       "highlights": [
         "Vorbereitung von Medien und Abstimmung der Abläufe",
         "Abstimmung von Prozessen und Erarbeitung von Lösungen",
-        "Einarbeitung neuer Mitarbeitender"
+        "Einarbeitung neuer Mitarbeiter"
       ]
     },
     {
-      "organization": "Stiftung Eben-Ezer, Werkstatt für behinderte Menschen, Lemgo",
+      "organization": "Stiftung Eben-Ezer, Werkstatt für behinderte Menschen",
       "position": "Zivildienst als Betreuer",
-      "type": "civilService",
+      "location": "Lemgo",
       "startDate": "2008-09",
       "endDate": "2009-05",
       "highlights": [
